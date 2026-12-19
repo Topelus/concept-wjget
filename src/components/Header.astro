@@ -158,6 +158,12 @@ const inProgrammes = current ? progRoutes.includes(current) : false;
   @media (min-width: 64rem) {
     .hd__nav { display: flex; align-items: center; gap: 1.5rem; flex: 1; justify-content: space-between; margin-left: 2rem; }
     .mega__panel { position: absolute; left: 0; right: 0; top: 100%; padding-block: 0.75rem 1.25rem; background: var(--ciment); border-bottom: 1px solid rgb(20 22 15 / 0.1); }
+    .hd__link, .hd__cta :global(.btn__label) { white-space: nowrap; }
+  }
+  /* Ordinateurs étroits (1024–1279 px) : menu resserré pour tenir sur une ligne */
+  @media (min-width: 64rem) and (max-width: 79.99rem) {
+    .hd__nav { gap: 0.75rem; margin-left: 1rem; }
+    .hd__link { padding: 0 0.625rem; font-size: 0.875rem; }
   }
 
   /* Mobile et tablette : tiroir qui monte du bas */

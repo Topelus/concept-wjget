@@ -72,7 +72,7 @@ export const site = {
 
   concept: {
     enabled: true,
-    realName: 'la WJGET',
+    realName: 'WJGET',
   },
 
   credit: { name: 'Kanvo Studio', url: 'https://topelus.github.io/kanvo-studio/' },

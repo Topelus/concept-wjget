@@ -58,7 +58,7 @@ export const ui = {
     'form.required': 'Champ obligatoire',
     'footer.privacy': 'Confidentialité et mentions légales',
     'footer.credit': 'Concept réalisé par',
-    'concept.banner': 'Concept non officiel proposé par Kanvo Studio. Ce site n’est pas le site officiel de',
+    'concept.banner': 'Concept non officiel proposé par Kanvo Studio. Ce site n’est pas le site officiel de la',
     'concept.cta': 'Parler du concept',
   },
   en: {
