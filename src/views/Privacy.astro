@@ -1,0 +1,77 @@
+---
+/**
+ * Mentions légales et confidentialité du concept.
+ * ⚠️ RCCM, IFU, responsable de la publication et hébergeur à compléter avec la WJGET.
+ * Cadre : Code du numérique du Bénin (loi n° 2017-20) et APDP.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import { site, type Locale } from '../site.config';
+import { routes } from '../i18n/ui';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const c = site.contact;
+---
+<BaseLayout lang={lang} title={fr ? 'Confidentialité et mentions légales' : 'Privacy and legal notice'} alternates={routes.privacy}>
+  <PageHead tag={fr ? 'Mentions légales' : 'Legal notice'} title={fr ? 'Confidentialité et mentions légales' : 'Privacy and legal notice'} />
+  <section class="section">
+    <div class="wrap">
+      <div class="module">
+        <p class="cell cell--lime pv-concept span-2 md-6 lg-12">{fr ? 'Ce site est un concept non officiel proposé par Kanvo Studio. Les mentions ci-dessous sont un modèle à valider avec la WJGET.' : 'This website is an unofficial concept proposed by Kanvo Studio. The notice below is a template to be validated with WJGET.'}</p>
+        <div class="cell prose pv span-2 md-6 lg-12">
+          {fr ? (
+            <>
+              <h2>Éditeur du site</h2>
+              <p>{site.legalName}, Bénin. RCCM : [à compléter]. IFU : [à compléter]. Téléphone : {c.phoneDisplay}. E-mail : <a href={`mailto:${c.email}`}>{c.email}</a>. Responsable de la publication : [à compléter].</p>
+              <h2>Hébergement</h2>
+              <p>[Hébergeur à compléter.]</p>
+              <h2>Données collectées</h2>
+              <p>Les formulaires (contact, candidature, demande de dossier) transmettent votre nom, votre téléphone, votre e-mail facultatif, votre message et les champs propres à chaque formulaire (département, parcours, organisation). Ces données servent uniquement à répondre à votre demande. Elles ne sont ni vendues ni cédées.</p>
+              <ul>
+                <li><strong>Transmission :</strong> par e-mail, via le service Web3Forms.</li>
+                <li><strong>Conservation :</strong> 3 ans au plus après le dernier échange.</li>
+                <li><strong>Vos droits :</strong> accès, rectification, opposition et suppression en écrivant à <a href={`mailto:${c.email}`}>{c.email}</a>. Vous pouvez aussi saisir l’Autorité de protection des données personnelles (APDP, apdp.bj).</li>
+              </ul>
+              <h2>Cookies</h2>
+              <p>Ce site n’utilise ni cookies publicitaires ni traceurs.</p>
+              <h2>WhatsApp et Facebook</h2>
+              <p>Les liens WhatsApp ouvrent l’application WhatsApp (Meta), et le lien Facebook ouvre la page de la WJGET. Les échanges sont alors soumis aux conditions de ces services.</p>
+              <h2>Photos</h2>
+              <p>Les photos proviennent de Pexels. Elles illustrent les programmes et ne représentent pas des bénéficiaires ou des membres de la WJGET.</p>
+            </>
+          ) : (
+            <>
+              <h2>Publisher</h2>
+              <p>{site.legalName}, Benin. Trade register (RCCM): [to complete]. Tax ID (IFU): [to complete]. Phone: {c.phoneDisplay}. Email: <a href={`mailto:${c.email}`}>{c.email}</a>. Publication manager: [to complete].</p>
+              <h2>Hosting</h2>
+              <p>[Host to complete.]</p>
+              <h2>Data we collect</h2>
+              <p>The forms (contact, application, file request) send your name, phone number, optional email, message and the fields specific to each form (department, track, organisation). We only use this data to answer your request. We never sell or share it.</p>
+              <ul>
+                <li><strong>Transfer:</strong> by email, through the Web3Forms service.</li>
+                <li><strong>Retention:</strong> up to 3 years after our last exchange.</li>
+                <li><strong>Your rights:</strong> access, correction, objection and deletion by writing to <a href={`mailto:${c.email}`}>{c.email}</a>. You may also contact Benin’s data protection authority (APDP, apdp.bj).</li>
+              </ul>
+              <h2>Cookies</h2>
+              <p>This website uses no advertising cookies or trackers.</p>
+              <h2>WhatsApp and Facebook</h2>
+              <p>WhatsApp links open WhatsApp (Meta), and the Facebook link opens WJGET’s page. Conversations are then subject to those services’ terms.</p>
+              <h2>Photos</h2>
+              <p>Photos come from Pexels. They illustrate the programmes and do not show WJGET beneficiaries or staff.</p>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .pv-concept { font-weight: 600; }
+  .prose.pv { max-width: none; padding-block: clamp(1.5rem, 3vw, 2.5rem); }
+  .pv > * { max-width: 46rem; }
+  .pv h2 { font-size: 1.375rem; }
+  .pv h2:first-child { margin-top: 0; }
+  .pv ul { padding-left: 1.25rem; display: grid; gap: 0.5rem; }
+  .pv a { color: var(--olive); }
+</style>

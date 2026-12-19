@@ -1,0 +1,495 @@
+---
+/**
+ * Accueil du concept WJGET, « Le module ».
+ * Textes réécrits d'après les publications de la WJGET (design/recherche.md) ; rien n'est recopié
+ * sauf la devise, citée comme telle. Les projets annoncés sont présentés comme des objectifs.
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Btn from '../components/Btn.astro';
+import Readout from '../components/Readout.astro';
+import Network from '../components/Network.astro';
+import Icon from '../components/Icon.astro';
+import { type Locale } from '../site.config';
+import { routes, whatsappLink } from '../i18n/ui';
+import { programmes } from '../data/programmes';
+
+import champ from '../assets/champ-solaire.jpg';
+import puits from '../assets/panneau-puits.jpg';
+import technicienne from '../assets/technicienne.jpg';
+import toit from '../assets/installation-toit.jpg';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const icons: Record<string, string> = { reseaux: 'zap', eau: 'droplet', froid: 'snowflake', femmes: 'hard-hat' };
+
+const c = {
+  fr: {
+    title: 'Accueil',
+    h1a: 'Le solaire jusqu’au',
+    h1b: 'dernier kilomètre',
+    lead: 'Mini-réseaux, pompes et froid solaires pour les localités que le réseau n’atteint pas. Et des femmes formées pour les installer, les vendre et les entretenir.',
+    cta: 'Soutenir un programme',
+    cta2: 'Candidater à une formation',
+    heroAlt: 'Champ de panneaux solaires clôturé au milieu de la campagne',
+    puitsAlt: 'Panneau solaire posé contre un puits dans une cour de village',
+    introTag: 'Société et fondation, au Bénin',
+    introA: 'Nous installons l’énergie solaire là où le réseau n’arrive pas,',
+    introB: ' et nous formons celles qui la feront durer dans leur localité.',
+    introP: 'La WJGET poursuit plus de 15 ans d’action de la Fondation Joseph The Worker / Structure Lazarienne dans les énergies renouvelables, l’efficacité énergétique et le développement durable.',
+    progTag: 'Nos programmes',
+    more: 'Voir le programme',
+    motto: 'Des actions plus que des discours',
+    mottoP: 'C’est notre devise. Chaque programme se mesure sur le terrain : des litres pompés, des kilowatts installés, des boutiques ouvertes.',
+    netTag: 'Implantations',
+    netH: 'Du Littoral à l’Alibori, la ligne avance vers le nord',
+    netP: 'Des succursales dans le Sud, un bureau dans les Collines, des formations dans le Borgou, et une extension annoncée vers le Nord puis la sous-région.',
+    legend: [
+      { k: 'on', t: 'Sous tension', d: 'Succursales du Littoral, de l’Ouémé, de l’Atlantique et du Plateau ; bureau de Dassa-Zoumè dans les Collines.' },
+      { k: 'train', t: 'Formation menée', d: 'Technico-commerciaux du Nord formés à Parakou, au Centre de formation professionnelle Don Bosco.' },
+      { k: 'next', t: 'Extension annoncée', d: 'Donga, Atacora, Alibori et Borgou, puis l’Afrique de l’Ouest et du Centre.' },
+    ],
+    netNote: 'D’après les publications de la WJGET, à mettre à jour avec elle.',
+    femTag: 'Programme 04 · Installatrices solaires',
+    femH: 'Former des filles mères pour électrifier le dernier kilomètre',
+    femP: 'Des filles mères et des filles sorties de l’exploitation sexuelle apprennent le métier d’installatrice. Elles repartent avec un équipement, un suivi et une boutique dans leur localité, pour vendre, installer et assurer le service après-vente.',
+    steps: ['Formation', 'Installation', 'Suivi', 'Mentorat', 'Boutique'],
+    femAlt: 'Jeune technicienne qui câble une armoire électrique',
+    femR1: 'filles mères formées lors de la première session (2021)',
+    femR2: 'filles à former : l’objectif du programme',
+    femCta: 'Parrainer une installatrice',
+    femMore: 'Le programme en détail',
+    forTag: 'Formations',
+    forH: 'Installateurs solaires, dans tous les départements',
+    forP: 'Formation pratique au dimensionnement et à la pose, ouverte aux jeunes et aux artisans. La candidature se fait en ligne, sans fichier à télécharger.',
+    forDate: 'Prochaine session : dates à confirmer',
+    forCta: 'Candidater en ligne',
+    toitAlt: 'Technicien qui raccorde des panneaux solaires sur un toit',
+    newsTag: 'Journal de terrain',
+    newsAll: 'Toutes les actualités',
+    news: [
+      { d: '2022-12-26', p: 'Mini-réseaux', t: 'Opérateur de mini-réseaux : l’accès à l’énergie pour tous' },
+      { d: '2022-12-18', p: 'Installatrices', t: 'Le réseau de technico-commerciales s’étend en Afrique de l’Ouest et du Centre' },
+      { d: '2021-06-24', p: 'Installatrices', t: '30 filles mères formées pour travailler dans le hors réseau' },
+    ],
+    parTag: 'Bailleurs et partenaires',
+    parH: 'Des projets prêts à être cofinancés',
+    parP: 'Terrain, réseau de boutiques, formation et études de faisabilité : nous portons les projets de l’étude jusqu’au service après-vente.',
+    par: [
+      { v: '20 000', u: '', l: 'motopompes solaires à distribuer avec un crédit adapté, des boutiques de proximité et un atelier de pièces détachées', b: 'Budget estimé : 10 M$ US' },
+      { v: '3 000', u: '', l: 'pico-centrales hors réseau de 5 à 12 kW pour des localités isolées du Bénin et de la sous-région', b: 'Étude de faisabilité disponible sur demande' },
+    ],
+    odd: 'Objectifs de développement durable visés',
+    oddList: ['2 Faim « zéro »', '5 Égalité entre les sexes', '7 Énergie propre', '13 Climat'],
+    parCta: 'Demander le dossier de présentation',
+    conTag: 'Contact',
+    conH: 'Une question sur une pompe, une formation ou un partenariat ?',
+    waCell: 'Écrire à l’équipe sur WhatsApp',
+    waMsg: 'Bonjour WJGET, je vous écris depuis votre site. Ma question porte sur : ',
+    callCell: 'Appeler',
+    mailCell: 'Écrire un e-mail',
+    officeCell: 'Bureaux',
+    offices: 'Littoral · Ouémé · Atlantique · Plateau · Collines (Dassa-Zoumè)',
+  },
+  en: {
+    title: 'Home',
+    h1a: 'Solar power, all',
+    h1b: 'the way to the last mile',
+    lead: 'Mini-grids, solar pumps and solar cooling for communities the grid does not reach. And women trained to install, sell and maintain them.',
+    cta: 'Support a programme',
+    cta2: 'Apply for training',
+    heroAlt: 'Fenced solar panel array in open countryside',
+    puitsAlt: 'Solar panel leaning against a well in a village yard',
+    introTag: 'A company and a foundation, in Benin',
+    introA: 'We bring solar power where the grid does not go,',
+    introB: ' and we train the women who will keep it running in their communities.',
+    introP: 'WJGET continues more than 15 years of work by the Joseph The Worker Foundation / Structure Lazarienne in renewable energy, energy efficiency and sustainable development.',
+    progTag: 'Our programmes',
+    more: 'See the programme',
+    motto: 'Actions, not just words',
+    mottoP: 'That is our motto. Every programme is measured in the field: litres pumped, kilowatts installed, shops opened.',
+    netTag: 'Where we work',
+    netH: 'From Littoral to Alibori, the line moves north',
+    netP: 'Branches in the South, an office in Collines, training in Borgou, and an announced expansion to the North, then the sub-region.',
+    legend: [
+      { k: 'on', t: 'Live', d: 'Branches in Littoral, Ouémé, Atlantique and Plateau; office in Dassa-Zoumè, Collines.' },
+      { k: 'train', t: 'Training held', d: 'Northern sales technicians trained in Parakou, at the Don Bosco vocational centre.' },
+      { k: 'next', t: 'Announced expansion', d: 'Donga, Atacora, Alibori and Borgou, then West and Central Africa.' },
+    ],
+    netNote: 'Based on WJGET’s own publications, to be updated with them.',
+    femTag: 'Programme 04 · Women solar installers',
+    femH: 'Training young mothers to power the last mile',
+    femP: 'Young mothers and girls who escaped sexual exploitation learn the installer’s trade. They leave with equipment, follow-up and a shop in their community, to sell, install and provide after-sales service.',
+    steps: ['Training', 'Installation', 'Follow-up', 'Mentoring', 'Shop'],
+    femAlt: 'Young technician wiring an electrical cabinet',
+    femR1: 'young mothers trained in the first session (2021)',
+    femR2: 'girls to train: the programme’s target',
+    femCta: 'Sponsor an installer',
+    femMore: 'Programme details',
+    forTag: 'Training',
+    forH: 'Solar installers, in every department',
+    forP: 'Hands-on training in system sizing and installation, open to young people and craftspeople. Apply online, no file to download.',
+    forDate: 'Next session: dates to be confirmed',
+    forCta: 'Apply online',
+    toitAlt: 'Technician connecting solar panels on a roof',
+    newsTag: 'Field log',
+    newsAll: 'All news',
+    news: [
+      { d: '2022-12-26', p: 'Mini-grids', t: 'Mini-grid operator: energy access for all' },
+      { d: '2022-12-18', p: 'Installers', t: 'The network of women sales technicians grows across West and Central Africa' },
+      { d: '2021-06-24', p: 'Installers', t: '30 young mothers trained to work off-grid' },
+    ],
+    parTag: 'Donors and partners',
+    parH: 'Projects ready for co-financing',
+    parP: 'Field presence, a network of shops, training and feasibility studies: we carry projects from the study to after-sales service.',
+    par: [
+      { v: '20,000', u: '', l: 'solar motor pumps to distribute with adapted credit, local shops and a spare-parts workshop', b: 'Estimated budget: US$10 million' },
+      { v: '3,000', u: '', l: 'off-grid pico plants of 5 to 12 kW for isolated communities in Benin and the sub-region', b: 'Feasibility study available on request' },
+    ],
+    odd: 'Sustainable Development Goals',
+    oddList: ['2 Zero hunger', '5 Gender equality', '7 Clean energy', '13 Climate action'],
+    parCta: 'Request our presentation file',
+    conTag: 'Contact',
+    conH: 'A question about a pump, a training course or a partnership?',
+    waCell: 'Message the team on WhatsApp',
+    waMsg: 'Hello WJGET, I am writing from your website. My question is about: ',
+    callCell: 'Call',
+    mailCell: 'Send an email',
+    officeCell: 'Offices',
+    offices: 'Littoral · Ouémé · Atlantique · Plateau · Collines (Dassa-Zoumè)',
+  },
+}[lang];
+
+const fmtDate = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<BaseLayout lang={lang} title="WJGET" alternates={routes.home}>
+
+  <!-- 1. Héros : le module -->
+  <section class="hero is-dark" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="module hero__module">
+        <h1 id="hero-title" class="hero__title"><span>{c.h1a}</span> <span>{c.h1b}</span></h1>
+
+        <div class="cell cell--photo hero__photo">
+          <Image src={champ} alt={c.heroAlt} data-parallax="0.08" data-scale="1.12" widths={[640, 960, 1280]} sizes="(min-width: 64rem) 62vw, 100vw" quality={50} loading="eager" fetchpriority="high" />
+          <div class="hero__text on-dark">
+            <p class="hero__lead">{c.lead}</p>
+            <div class="actions">
+              <Btn href={routes.partenaires[lang]} variant="lime">{c.cta}</Btn>
+              <a class="link" href={routes.formations[lang]}>{c.cta2}</a>
+            </div>
+          </div>
+        </div>
+
+        <Readout class="hero__r1" dark value={programmes[0].value} unit={programmes[0].unit[lang]} label={programmes[0].label[lang]} gauge={programmes[0].gauge} />
+        <div class="cell cell--photo hero__puits">
+          <Image src={puits} alt={c.puitsAlt} widths={[400, 640]} sizes="(min-width: 64rem) 16vw, 50vw" quality={50} />
+        </div>
+        <Readout class="hero__r2" dark value="70" unit="%" label={fr ? 'de rendement maximal pour la motopompe solaire SF2' : 'peak efficiency of the SF2 solar pump'} gauge={0.7} />
+        <div class="cell cell--lime readout hero__r3">
+          <div>
+            <p class="readout__value num">30<span class="readout__unit hero__r3-unit">{fr ? '/ 1 500' : '/ 1,500'}</span></p>
+            <p class="hero__r3-lab">{programmes[3].label[lang]}</p>
+          </div>
+          <div class="gauge hero__r3-gauge" aria-hidden="true"><span style="--g:0.02"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Qui nous sommes + les 4 programmes -->
+  <section class="section" aria-labelledby="intro-title">
+    <div class="wrap">
+      <div class="intro">
+        <p class="tag">{c.introTag}</p>
+        <h2 id="intro-title" class="intro__h">{c.introA}<span>{c.introB}</span></h2>
+        <p class="intro__p muted">{c.introP}</p>
+      </div>
+
+      <h2 class="visually-hidden">{c.progTag}</h2>
+      <div class="module progs">
+        {programmes.map((p) => (
+          <a class="cell prog span-2 md-3 lg-3" href={routes[p.route][lang]}>
+            <span class="prog__top">
+              <span class="prog__num num">{p.num}</span>
+              <span class="prog__icon" aria-hidden="true"><Icon name={icons[p.id]} /></span>
+            </span>
+            <span class="prog__title">{p.title[lang]}</span>
+            <span class="prog__short">{p.short[lang]}</span>
+            <span class="prog__val num">{p.value}<small> {p.unit[lang]}</small></span>
+            <span class="prog__lab">{p.label[lang]}</span>
+            {p.gauge !== undefined ? <span class="gauge" aria-hidden="true"><span style={`--g:${p.gauge}`}></span></span> : <span class="gauge gauge--none" aria-hidden="true"></span>}
+            <span class="prog__more">{c.more} <Icon name="arrow-right" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. La devise -->
+  <section class="motto" aria-label={c.motto}>
+    <div class="wrap motto__in">
+      <p class="motto__q">{c.motto}</p>
+      <p class="motto__p">{c.mottoP}</p>
+    </div>
+  </section>
+
+  <!-- 4. Implantations -->
+  <section class="section is-dark" aria-labelledby="net-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="tag">{c.netTag}</p><h2 id="net-title">{c.netH}</h2></div>
+        <p>{c.netP}</p>
+      </div>
+      <div class="module">
+        <div class="cell span-2 md-6 lg-7 net-cell"><Network lang={lang} /></div>
+        <div class="legend span-2 md-6 lg-5">
+          {c.legend.map((l) => (
+            <div class={`cell legend__cell legend__cell--${l.k}`}>
+              <span class="legend__sym" aria-hidden="true"></span>
+              <div><h3>{l.t}</h3><p class="muted">{l.d}</p></div>
+            </div>
+          ))}
+          <p class="cell legend__note muted">{c.netNote}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Installatrices -->
+  <section class="section" aria-labelledby="fem-title">
+    <div class="wrap">
+      <div class="module fem">
+        <div class="cell cell--photo span-2 md-6 lg-5 fem__photo">
+          <Image src={technicienne} alt={c.femAlt} widths={[480, 800, 1000]} sizes="(min-width: 64rem) 40vw, 100vw" quality={50} />
+        </div>
+        <div class="cell span-2 md-6 lg-7 fem__text">
+          <p class="tag">{c.femTag}</p>
+          <h2 id="fem-title">{c.femH}</h2>
+          <p class="muted">{c.femP}</p>
+          <ol class="steps">
+            {c.steps.map((s, i) => <li><span class="num">{String(i + 1).padStart(2, '0')}</span>{s}</li>)}
+          </ol>
+          <div class="actions">
+            <Btn href={routes.partenaires[lang]}>{c.femCta}</Btn>
+            <a class="link" href={routes.installatrices[lang]}>{c.femMore}</a>
+          </div>
+        </div>
+        <Readout class="span-1 md-3 lg-3" value="30" label={c.femR1} gauge={0.02} />
+        <Readout class="span-1 md-3 lg-4" value={fr ? '1 500' : '1,500'} label={c.femR2} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Formations et journal de terrain -->
+  <section class="section section--flush" aria-labelledby="for-title">
+    <div class="wrap">
+      <div class="module forn">
+        <div class="cell cell--dark span-2 md-6 lg-4 forn__cell">
+          <p class="tag">{c.forTag}</p>
+          <h2 id="for-title" class="forn__h">{c.forH}</h2>
+          <p class="muted">{c.forP}</p>
+          <p class="forn__date num">{c.forDate}</p>
+          <Btn href={routes.formations[lang]} variant="lime">{c.forCta}</Btn>
+        </div>
+        <div class="cell cell--photo span-2 md-6 lg-4 forn__photo">
+          <Image src={toit} alt={c.toitAlt} widths={[480, 800]} sizes="(min-width: 64rem) 32vw, 100vw" quality={50} />
+        </div>
+        <div class="news span-2 md-6 lg-4">
+          <p class="cell news__head"><span class="tag">{c.newsTag}</span><a class="link" href={routes.actualites[lang]}>{c.newsAll}</a></p>
+          {c.news.map((n) => (
+            <a class="cell news__item" href={routes.actualites[lang]}>
+              <span class="news__meta num"><time datetime={n.d}>{fmtDate(n.d)}</time> · {n.p}</span>
+              <span class="news__t">{n.t}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Bailleurs et partenaires -->
+  <section class="section is-dark" aria-labelledby="par-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="tag">{c.parTag}</p><h2 id="par-title">{c.parH}</h2></div>
+        <p>{c.parP}</p>
+      </div>
+      <div class="module">
+        {c.par.map((p) => (
+          <div class="cell readout span-2 md-3 lg-4 par__cell">
+            <div>
+              <p class="readout__value num">{p.v}</p>
+              <p class="readout__label">{p.l}</p>
+            </div>
+            <p class="par__b">{p.b}</p>
+          </div>
+        ))}
+        <div class="cell span-2 md-6 lg-4 par__odd">
+          <h3>{c.odd}</h3>
+          <ul>{c.oddList.map((o) => <li class="num">{o}</li>)}</ul>
+          <Btn href={routes.partenaires[lang]} variant="lime" full>{c.parCta}</Btn>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Contact : la cellule WhatsApp -->
+  <section class="section" aria-labelledby="con-title">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="tag">{c.conTag}</p><h2 id="con-title">{c.conH}</h2></div></div>
+      <div class="module con">
+        <a class="cell cell--lime con__cell con__wa span-2 md-6 lg-6" href={whatsappLink(lang, c.waMsg)}>
+          <Icon name="whatsapp" />
+          <span class="con__k">{c.waCell}</span>
+          <span class="con__v num">+229 01 95 45 02 05</span>
+          <span class="con__go" aria-hidden="true"><Icon name="arrow-up-right" /></span>
+        </a>
+        <a class="cell con__cell span-1 md-3 lg-3" href="tel:+2290197389631">
+          <Icon name="phone" /><span class="con__k">{c.callCell}</span><span class="con__v num">+229 01 97 38 96 31</span>
+        </a>
+        <a class="cell con__cell span-1 md-3 lg-3" href="mailto:wjget2006@gmail.com">
+          <Icon name="mail" /><span class="con__k">{c.mailCell}</span><span class="con__v con__mail">wjget2006@gmail.com</span>
+        </a>
+        <div class="cell con__cell span-2 md-6 lg-12 con__off">
+          <Icon name="map-pin" /><span class="con__k">{c.officeCell}</span><span class="con__v">{c.offices}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* 1. Héros-module */
+  .hero { padding-block: var(--gap) clamp(2rem, 4vw, 3rem); }
+  .hero__module { position: relative; grid-template-rows: auto; }
+  .hero__title {
+    position: absolute; z-index: 2; top: calc(var(--gap) + clamp(1rem, 2.4vw, 2rem)); left: calc(var(--gap) + clamp(1rem, 2.4vw, 2rem)); right: var(--pad);
+    font-weight: 300; font-size: clamp(2.75rem, 1rem + 6.2vw, 7.25rem); line-height: 0.95; letter-spacing: -0.045em; color: var(--craie);
+    pointer-events: none; text-wrap: balance;
+  }
+  .hero__title span { display: block; }
+  .hero__photo { grid-column: 1 / -1; min-height: 34rem; display: flex; align-items: flex-end; }
+  .hero__photo :global(img) { position: absolute; inset: 0; }
+  .hero__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(15 17 13 / 0.62) 0%, rgb(15 17 13 / 0.1) 42%, rgb(15 17 13 / 0.2) 62%, rgb(15 17 13 / 0.78) 100%); }
+  .hero__text { position: relative; z-index: 1; padding: clamp(1rem, 2.4vw, 2rem); max-width: 34rem; }
+  .hero__lead { font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem); line-height: 1.5; color: var(--craie); margin-bottom: 1.25rem; }
+  :global(.hero__r1), :global(.hero__r2), .hero__r3 { grid-column: span 1; min-height: 12rem; }
+  :global(.hero__r1) { grid-column: span 2; }
+  .hero__puits { grid-column: span 1; min-height: 12rem; }
+  .hero__r3 { grid-column: span 2; }
+  :global(.hero__r1), .hero__r3 { min-height: 8.5rem; }
+  .hero__r3-unit { color: rgb(15 17 13 / 0.7) !important; }
+  .hero__r3-lab { font-size: 0.875rem; line-height: 1.4; color: rgb(15 17 13 / 0.78); }
+  .hero__r3-gauge { background: rgb(15 17 13 / 0.16) !important; }
+  .hero__r3-gauge > span { background: var(--noir) !important; }
+
+  @media (min-width: 48rem) {
+    .hero__photo { grid-column: 1 / -1; min-height: 36rem; }
+    :global(.hero__r1) { grid-column: span 3; } .hero__puits { grid-column: span 1; } :global(.hero__r2) { grid-column: span 2; } .hero__r3 { grid-column: span 6; }
+  }
+  @media (min-width: 64rem) {
+    .hero__module { grid-template-rows: minmax(15rem, 1.35fr) minmax(11rem, 1fr) minmax(10rem, 0.9fr); height: clamp(38rem, calc(100svh - 36px - 72px - 40px - 3rem), 50rem); }
+    .hero__photo { grid-column: 1 / 9; grid-row: 1 / 4; min-height: 0; }
+    :global(.hero__r1) { grid-column: 9 / 13; grid-row: 1; justify-content: flex-end; }
+    .hero__puits { grid-column: 9 / 11; grid-row: 2; min-height: 0; }
+    :global(.hero__r2) { grid-column: 11 / 13; grid-row: 2; min-height: 0; }
+    .hero__r3 { grid-column: 9 / 13; grid-row: 3; min-height: 0; }
+    .hero__title { right: calc(33.33% + 1rem); }
+  }
+
+  /* 2. Intro et programmes */
+  .intro { display: grid; gap: 1rem 3rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .intro__h { font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3.25rem); max-width: 22em; }
+  .intro__h span { color: var(--ink-2); }
+  .intro__p { max-width: 40rem; }
+  @media (min-width: 64rem) { .intro { grid-template-columns: 3fr 1fr; } .intro .tag { grid-column: 1 / -1; margin-bottom: 0; } .intro__p { align-self: end; font-size: 0.9375rem; } }
+
+  .prog { display: flex; flex-direction: column; gap: 0.75rem; text-decoration: none; color: var(--ink); transition: background-color 160ms var(--ease); }
+  @media (min-width: 48rem) { .prog { min-height: 26rem; } }
+  .prog:hover { background: #fff; }
+  .prog__top { display: flex; justify-content: space-between; align-items: center; }
+  .prog__num { font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); }
+  .prog__icon { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r); background: var(--ciment); color: var(--ink); }
+  .prog__icon :global(svg) { width: 18px; height: 18px; }
+  .prog__title { font-family: var(--font-display); font-size: 1.375rem; font-weight: 500; line-height: 1.15; }
+  .prog__short { color: var(--ink-2); font-size: 0.9375rem; margin-bottom: auto; }
+  .prog__val { margin-top: 0.5rem; }
+  .prog__val { font-family: var(--font-display); font-weight: 300; font-size: 3rem; line-height: 1; letter-spacing: -0.03em; margin-top: 1rem; }
+  .prog__val small { font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
+  .prog__lab { font-size: 0.8125rem; color: var(--ink-2); line-height: 1.35; }
+  .prog__more { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.9375rem; padding-top: 0.75rem; border-top: 1px solid rgb(20 22 15 / 0.1); }
+  .prog__more :global(svg) { width: 16px; height: 16px; transition: transform 160ms var(--ease); }
+  .prog:hover .prog__more :global(svg) { transform: translateX(3px); }
+  .prog .gauge > span { background: var(--olive); }
+  .prog .gauge--none { background: none; }
+
+  /* 3. Devise */
+  .motto { background: var(--lime); color: var(--noir); padding-block: clamp(3rem, 7vw, 6rem); }
+  .motto__in { display: grid; gap: 1.5rem 3rem; align-items: end; }
+  .motto__q { font-family: var(--font-display); font-weight: 300; font-size: clamp(2.5rem, 1rem + 6vw, 6.5rem); line-height: 0.95; letter-spacing: -0.045em; }
+  .motto__p { max-width: 26rem; font-size: 1.0625rem; }
+  @media (min-width: 64rem) { .motto__in { grid-template-columns: 2.4fr 1fr; } }
+
+  /* 4. Implantations */
+  .net-cell { display: grid; place-items: center; padding-block: 2rem; }
+  .legend { display: grid; gap: var(--gap); align-content: stretch; }
+  .legend__cell { display: flex; gap: 1rem; align-items: flex-start; }
+  .legend__cell h3 { font-size: 1.125rem; margin-bottom: 0.25rem; }
+  .legend__cell p { font-size: 0.9375rem; }
+  .legend__sym { flex: none; width: 14px; height: 14px; margin-top: 0.3rem; border-radius: 2px; }
+  .legend__cell--on .legend__sym { background: var(--lime); }
+  .legend__cell--train .legend__sym { border: 3px solid var(--lime); }
+  .legend__cell--next .legend__sym { border: 1.5px dashed var(--lichen); }
+  .legend__note { font-size: 0.8125rem; }
+
+  /* 5. Installatrices */
+  .fem__photo { min-height: 22rem; }
+  @media (min-width: 64rem) { .fem__photo { grid-row: span 2; } }
+  .fem__text { display: flex; flex-direction: column; gap: 1rem; }
+  .fem__text h2 { max-width: 16em; }
+  .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: var(--gap); margin-block: 0.5rem; }
+  .steps li { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.75rem; border-radius: var(--r); background: var(--ciment); font-weight: 600; font-size: 0.9375rem; }
+  .steps li span { font-size: 0.75rem; color: var(--ink-2); font-weight: 600; }
+  .steps li:last-child { background: var(--lime); }
+  .steps li:last-child span { color: rgb(15 17 13 / 0.7); }
+
+  /* 6. Formations et journal */
+  .section--flush { padding-top: 0; }
+  .forn__cell { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+  .forn__h { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); }
+  .forn__date { margin-top: auto; padding-top: 1rem; font-size: 0.875rem; color: var(--lime); font-weight: 600; }
+  .forn__photo { min-height: 20rem; }
+  .news { display: grid; gap: var(--gap); grid-template-rows: auto; }
+  .news__head { display: flex; justify-content: space-between; align-items: center; padding-block: 0.5rem; }
+  .news__head .tag { margin: 0; }
+  .news__item { display: flex; flex-direction: column; gap: 0.375rem; text-decoration: none; color: var(--ink); transition: background-color 160ms var(--ease); }
+  .news__item:hover { background: #fff; }
+  .news__meta { font-size: 0.8125rem; color: var(--ink-2); }
+  .news__t { font-family: var(--font-display); font-weight: 500; font-size: 1.0625rem; line-height: 1.25; }
+
+  /* 7. Partenaires */
+  .par__cell { min-height: 16rem; }
+  .par__b { font-size: 0.875rem; font-weight: 600; color: var(--lime); padding-top: 0.75rem; border-top: 1px solid rgb(233 236 226 / 0.12); }
+  .par__odd { display: flex; flex-direction: column; gap: 1rem; }
+  .par__odd h3 { font-size: 1.125rem; }
+  .par__odd ul { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-bottom: auto; }
+  .par__odd li { padding: 0.625rem 0.75rem; border-radius: var(--r); background: rgb(233 236 226 / 0.06); font-size: 0.875rem; }
+
+  /* 8. Contact */
+  .con__cell { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.25rem 0.875rem; min-height: 8.5rem; text-decoration: none; color: var(--ink); align-content: center; transition: background-color 160ms var(--ease); }
+  a.con__cell:not(.con__wa):hover { background: #fff; }
+  .con__cell > :global(svg) { width: 22px; height: 22px; grid-row: span 2; color: var(--ink-2); }
+  .con__k { font-weight: 600; }
+  .con__v { color: var(--ink-2); font-size: 0.9375rem; overflow-wrap: anywhere; }
+  .con__wa { position: relative; min-height: 11rem; }
+  .con__wa > :global(svg) { color: var(--noir); width: 28px; height: 28px; }
+  .con__wa .con__k { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); line-height: 1.15; }
+  .con__wa .con__v { color: rgb(15 17 13 / 0.75); }
+  .con__go { position: absolute; top: 1rem; right: 1rem; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r); background: var(--noir); color: var(--lime); transition: transform 160ms var(--ease); }
+  .con__go :global(svg) { width: 18px; height: 18px; }
+  .con__wa:hover .con__go { transform: translate(2px, -2px); }
+  .con__off { min-height: 5rem; }
+  @media (min-width: 64rem) { .con__off { grid-template-columns: auto auto 1fr; } .con__off > :global(svg) { grid-row: auto; } }
+</style>

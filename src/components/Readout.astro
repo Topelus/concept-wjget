@@ -1,0 +1,13 @@
+---
+/** Relevé : grand chiffre, unité, légende et jauge (la signature du site). */
+interface Props { value: string; unit?: string; label: string; gauge?: number; class?: string; dark?: boolean }
+const { value, unit, label, gauge, class: cls = '', dark = false } = Astro.props;
+---
+<div class:list={['cell', 'readout', dark && 'cell--dark', cls]}>
+  <slot name="top" />
+  <div>
+    <p class="readout__value num">{value}{unit && <span class="readout__unit">{unit}</span>}</p>
+    <p class="readout__label">{label}</p>
+  </div>
+  {gauge !== undefined && <div class="gauge" aria-hidden="true"><span style={`--g:${gauge}`}></span></div>}
+</div>

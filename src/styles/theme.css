@@ -1,0 +1,31 @@
+/* Concept WJGET, « Le module » : palette et polices (voir design/DESIGN.md). */
+:root {
+  /* Clair */
+  --ciment: #EDEFE8;        /* fond clair */
+  --cellule: #F8F9F5;       /* cellules claires */
+  --cadre-clair: #D5D9CC;   /* interstices sur le clair */
+  --ink: #14160F;           /* texte principal, 15,7:1 sur ciment */
+  --ink-2: #545A4C;         /* texte secondaire, 6,2:1 sur ciment */
+  --olive: #4A6500;         /* liens et encre sur le clair, 5,8:1 */
+
+  /* Sombre */
+  --noir: #0F110D;          /* cadre du module */
+  --panneau: #1B1E18;       /* cellules sombres */
+  --craie: #E9ECE2;         /* texte sur sombre, 15,9:1 */
+  --lichen: #A3A99A;        /* texte secondaire sur sombre, 7,9:1 */
+
+  /* Accent : action, jauges, nœuds sous tension */
+  --lime: #CDF24A;          /* texte noir dessus : 14,8:1 */
+  --lime-press: #B8DC34;
+
+  --font-display: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+
+  --gap: 4px;               /* l'interstice entre cellules */
+  --r: 4px;                 /* rayon des cellules */
+  --r-field: 2px;
+  --wrap: 88rem;
+  --pad: clamp(1rem, 3vw, 2rem);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

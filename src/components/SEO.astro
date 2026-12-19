@@ -1,0 +1,56 @@
+---
+/**
+ * Balises SEO : title, description, canonique, hreflang, Open Graph,
+ * Twitter, robots. Reçoit les infos de la page via BaseLayout.
+ */
+import { site, type Locale } from '../site.config';
+import { htmlLang, ogLocale, isMultilingual } from '../i18n/ui';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Locale;
+  /** Chemins de la même page dans chaque langue (pour hreflang). */
+  alternates?: Partial<Record<Locale, string>>;
+  image?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+}
+
+const { title, description, lang, alternates = {}, image = site.ogImage, type = 'website' } = Astro.props;
+// Un concept non officiel n'est JAMAIS indexé.
+const noindex = Astro.props.noindex || site.concept.enabled;
+
+const fullTitle = title === site.name ? `${site.name} | ${site.tagline[lang]}` : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
+---
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+
+{isMultilingual && Object.entries(alternates).map(([l, path]) => (
+  <link rel="alternate" hreflang={htmlLang[l as Locale]} href={new URL(path!, Astro.site).href} />
+))}
+{isMultilingual && alternates[site.defaultLocale] && (
+  <link rel="alternate" hreflang="x-default" href={new URL(alternates[site.defaultLocale]!, Astro.site).href} />
+)}
+
+<!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content={ogLocale[lang]} />
+{isMultilingual && site.locales.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />

@@ -1,0 +1,47 @@
+---
+/**
+ * Module de contact : la cellule WhatsApp (message prérempli propre à la page),
+ * le téléphone et l'e-mail. Chaque page de programme finit par ce module.
+ */
+import { site, type Locale } from '../site.config';
+import { whatsappLink } from '../i18n/ui';
+import Icon from './Icon.astro';
+interface Props { lang: Locale; title: string; waLabel: string; waMessage: string; tag?: string }
+const { lang, title, waLabel, waMessage, tag } = Astro.props;
+const c = site.contact;
+const fr = lang === 'fr';
+---
+<section class="section" aria-labelledby="cm-title">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="tag">{tag ?? (fr ? 'Contact' : 'Contact')}</p><h2 id="cm-title">{title}</h2></div></div>
+    <div class="module">
+      <a class="cell cell--lime cm cm--wa span-2 md-6 lg-6" href={whatsappLink(lang, waMessage)}>
+        <Icon name="whatsapp" />
+        <span class="cm__k">{waLabel}</span>
+        <span class="cm__v num">{c.phone2Display}</span>
+        <span class="cm__go" aria-hidden="true"><Icon name="arrow-up-right" /></span>
+      </a>
+      <a class="cell cm span-2 md-3 lg-3" href={`tel:${c.phone}`}>
+        <Icon name="phone" /><span class="cm__k">{fr ? 'Appeler' : 'Call'}</span><span class="cm__v num">{c.phoneDisplay}</span>
+      </a>
+      <a class="cell cm span-2 md-3 lg-3" href={`mailto:${c.email}`}>
+        <Icon name="mail" /><span class="cm__k">{fr ? 'Écrire un e-mail' : 'Send an email'}</span><span class="cm__v">{c.email}</span>
+      </a>
+    </div>
+  </div>
+</section>
+<style>
+  .cm { display: grid; grid-template-columns: auto 1fr; align-items: center; align-content: center; gap: 0.25rem 0.875rem; min-height: 6rem; text-decoration: none; color: var(--ink); transition: background-color 160ms var(--ease); }
+  @media (min-width: 48rem) { .cm { min-height: 8.5rem; } }
+  a.cm:not(.cm--wa):hover { background: #fff; }
+  .cm > :global(svg) { width: 22px; height: 22px; grid-row: span 2; color: var(--ink-2); }
+  .cm__k { font-weight: 600; }
+  .cm__v { color: var(--ink-2); font-size: 0.9375rem; overflow-wrap: anywhere; }
+  .cm--wa { position: relative; min-height: 11rem; }
+  .cm--wa > :global(svg) { color: var(--noir); width: 28px; height: 28px; }
+  .cm--wa .cm__k { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); line-height: 1.15; padding-right: 3rem; }
+  .cm--wa .cm__v { color: rgb(15 17 13 / 0.75); }
+  .cm__go { position: absolute; top: 1rem; right: 1rem; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r); background: var(--noir); color: var(--lime); transition: transform 160ms var(--ease); }
+  .cm__go :global(svg) { width: 18px; height: 18px; }
+  .cm--wa:hover .cm__go { transform: translate(2px, -2px); }
+</style>

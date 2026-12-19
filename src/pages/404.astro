@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Btn from '../components/Btn.astro';
+import { routes } from '../i18n/ui';
+---
+<BaseLayout lang="fr" title="Page introuvable" noindex>
+  <PageHead tag="404" title="Cette ligne ne mène nulle part" lead="La page n’existe pas ou a été déplacée. This page does not exist or has moved.">
+    <Fragment slot="actions">
+      <Btn href={routes.home.fr} variant="lime">Retour à l’accueil</Btn>
+      <a class="link" href={routes.home.en} lang="en">Back to home</a>
+    </Fragment>
+  </PageHead>
+</BaseLayout>

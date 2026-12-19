@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Readout from '../components/Readout.astro';
+import Btn from '../components/Btn.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { type Locale } from '../site.config';
+import { routes, whatsappLink } from '../i18n/ui';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const c = fr ? {
+  title: 'Bailleurs et partenaires', desc: 'Cofinancer les projets solaires de la WJGET au Bénin : 3 000 pico-centrales, 20 000 motopompes solaires, 1 500 installatrices. Dossiers sur demande.',
+  tag: 'Espace partenaires', h1: 'Des projets prêts à être cofinancés', lead: 'Bailleurs, fondations, collectivités, entreprises : la WJGET porte des projets d’accès à l’énergie et à l’eau de l’étude de faisabilité jusqu’au service après-vente.',
+  cta: 'Demander un dossier', call: 'Écrire sur WhatsApp', waMsg: 'Bonjour WJGET, je représente une organisation intéressée par vos projets. ',
+  pTag: 'Projets', pH: 'Trois projets, trois échelles',
+  projects: [
+    { n: '01', t: '3 000 pico-centrales hors réseau', d: 'Centrales préfabriquées de 5 à 12 kW pour des localités isolées du Bénin et de la sous-région.', r: { v: '15–36', u: 'MW', l: 'puissance totale' }, status: 'Étude de faisabilité disponible', route: 'miniReseaux' as const },
+    { n: '02', t: '20 000 motopompes solaires SF2', d: 'Distribution avec crédit adapté par la microfinance, boutiques de proximité, SAV et atelier de pièces.', r: { v: '10', u: 'M$ US', l: 'budget estimé' }, status: 'Budget estimé publié', route: 'eau' as const },
+    { n: '03', t: '1 500 installatrices solaires', d: 'Former et installer à leur compte des filles mères et des filles sorties de l’exploitation, avec la Fondation Joseph The Worker.', r: { v: '30', u: '/ 1 500', l: 'déjà formées', g: 0.02 }, status: 'Première promotion en 2021', route: 'installatrices' as const },
+  ],
+  see: 'Fiche du programme',
+  wTag: 'Façons de s’engager', wH: 'Comment travailler ensemble',
+  ways: [
+    { t: 'Cofinancement', d: 'Participer au budget d’un projet ou d’une tranche : une localité, un lot de pompes, une promotion.' },
+    { t: 'Parrainage', d: 'Financer le parcours complet d’une installatrice, de la formation à la boutique.' },
+    { t: 'Partenariat technique', d: 'Matériel, formation de formateurs, outils de suivi, études.' },
+    { t: 'Crédit et distribution', d: 'Institutions de microfinance et réseaux de distribution pour les motopompes.' },
+  ],
+  gTag: 'Garanties', gH: 'Ce que nous fournissons',
+  give: ['Dossier de présentation et budget détaillé', 'Études de faisabilité techniques et socio-économiques', 'Calendrier et indicateurs de suivi', 'Rapports d’avancement avec photos de terrain'],
+  odd: 'Objectifs de développement durable visés', oddList: ['2 Faim « zéro »', '5 Égalité entre les sexes', '7 Énergie propre', '13 Climat'],
+  logos: 'Espace réservé aux partenaires actuels de la WJGET : à compléter avec elle.',
+  fTag: 'Contact partenaires', fH: 'Demander un dossier de présentation', org: 'Organisation', interest: 'Projet qui vous intéresse', choose: 'Choisir…', all: 'Plusieurs projets', msg: 'Votre message', submit: 'Envoyer la demande',
+} : {
+  title: 'Donors and partners', desc: 'Co-finance WJGET solar projects in Benin: 3,000 pico plants, 20,000 solar pumps, 1,500 women installers. Files on request.',
+  tag: 'Partners', h1: 'Projects ready for co-financing', lead: 'Donors, foundations, local authorities, companies: WJGET runs energy and water access projects from feasibility study to after-sales service.',
+  cta: 'Request a file', call: 'Message on WhatsApp', waMsg: 'Hello WJGET, I represent an organisation interested in your projects. ',
+  pTag: 'Projects', pH: 'Three projects, three scales',
+  projects: [
+    { n: '01', t: '3,000 off-grid pico plants', d: 'Prefabricated 5–12 kW plants for isolated communities in Benin and the sub-region.', r: { v: '15–36', u: 'MW', l: 'total capacity' }, status: 'Feasibility study available', route: 'miniReseaux' as const },
+    { n: '02', t: '20,000 SF2 solar pumps', d: 'Distribution with tailored microfinance credit, local shops, after-sales service and a parts workshop.', r: { v: '10', u: 'M US$', l: 'estimated budget' }, status: 'Estimated budget published', route: 'eau' as const },
+    { n: '03', t: '1,500 women solar installers', d: 'Training young mothers and girls who escaped exploitation and setting them up in business, with the Joseph The Worker Foundation.', r: { v: '30', u: '/ 1,500', l: 'already trained', g: 0.02 }, status: 'First cohort in 2021', route: 'installatrices' as const },
+  ],
+  see: 'Programme page',
+  wTag: 'Ways to engage', wH: 'How we can work together',
+  ways: [
+    { t: 'Co-financing', d: 'Fund a project or a tranche of it: one community, a batch of pumps, a cohort.' },
+    { t: 'Sponsorship', d: 'Fund an installer’s full pathway, from training to shop.' },
+    { t: 'Technical partnership', d: 'Equipment, training of trainers, monitoring tools, studies.' },
+    { t: 'Credit and distribution', d: 'Microfinance institutions and distribution networks for the pumps.' },
+  ],
+  gTag: 'What you get', gH: 'What we provide',
+  give: ['Presentation file and detailed budget', 'Technical and socio-economic feasibility studies', 'Timeline and monitoring indicators', 'Progress reports with field photos'],
+  odd: 'Sustainable Development Goals', oddList: ['2 Zero hunger', '5 Gender equality', '7 Clean energy', '13 Climate action'],
+  logos: 'Space reserved for WJGET’s current partners: to be completed with them.',
+  fTag: 'Partner contact', fH: 'Request a presentation file', org: 'Organisation', interest: 'Project you are interested in', choose: 'Choose…', all: 'Several projects', msg: 'Your message', submit: 'Send the request',
+};
+---
+<BaseLayout lang={lang} title={c.title} description={c.desc} alternates={routes.partenaires}>
+  <PageHead tag={c.tag} title={c.h1} lead={c.lead}>
+    <Fragment slot="actions"><Btn href="#dossier" variant="lime">{c.cta}</Btn><a class="link" href={whatsappLink(lang, c.waMsg)}>{c.call}</a></Fragment>
+  </PageHead>
+
+  <section class="section" aria-labelledby="pp-h">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="tag">{c.pTag}</p><h2 id="pp-h">{c.pH}</h2></div></div>
+      <div class="module">
+        {c.projects.map((p) => (
+          <article class="pa-proj span-2 md-6 lg-4">
+            <div class="cell pa-proj__body">
+              <span class="num pa-proj__n">{p.n}</span>
+              <h3>{p.t}</h3>
+              <p class="muted">{p.d}</p>
+              <a class="link" href={routes[p.route][lang]}>{c.see}</a>
+            </div>
+            <Readout value={p.r.v} unit={p.r.u} label={p.r.l} gauge={p.r.g} />
+            <p class="cell cell--lime pa-proj__status">{p.status}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section is-dark" aria-labelledby="pw-h">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="tag">{c.wTag}</p><h2 id="pw-h">{c.wH}</h2></div></div>
+      <div class="module">
+        {c.ways.map((w, i) => (
+          <div class="cell pa-way span-2 md-3 lg-3"><span class="num pa-way__n">{String(i + 1).padStart(2, '0')}</span><h3>{w.t}</h3><p class="muted">{w.d}</p></div>
+        ))}
+        <div class="cell pa-give span-2 md-6 lg-8">
+          <p class="tag">{c.gTag}</p>
+          <ul>{c.give.map((g) => <li>{g}</li>)}</ul>
+        </div>
+        <div class="cell pa-odd span-2 md-6 lg-4">
+          <h3>{c.odd}</h3>
+          <ul>{c.oddList.map((o) => <li class="num">{o}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dossier" aria-labelledby="pf-h">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="tag">{c.fTag}</p><h2 id="pf-h">{c.fH}</h2></div></div>
+      <div class="module">
+        <p class="cell pa-logos span-2 md-6 lg-4">{c.logos}</p>
+        <div class="span-2 md-6 lg-8">
+          <ContactForm lang={lang} subject={fr ? 'Demande de dossier partenaire (concept WJGET)' : 'Partner file request (WJGET concept)'} submit={c.submit} messageLabel={c.msg} messageRequired={false}>
+            <div class="grid grid--2">
+              <div class="field"><label for="cf-org">{c.org} *</label><input id="cf-org" name="organisation" type="text" required maxlength="160" autocomplete="organization" /></div>
+              <div class="field">
+                <label for="cf-proj">{c.interest}</label>
+                <select id="cf-proj" name="projet"><option value="">{c.choose}</option>{c.projects.map((p) => <option>{p.t}</option>)}<option>{c.all}</option></select>
+              </div>
+            </div>
+          </ContactForm>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .pa-proj { display: grid; gap: var(--gap); grid-template-rows: 1fr auto auto; }
+  @media (min-width: 64rem) { .pa-proj { grid-row: span 3; grid-template-rows: subgrid; } }
+  .pa-proj__body { display: flex; flex-direction: column; gap: 0.625rem; }
+  .pa-proj__n { font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); margin-bottom: 1rem; }
+  .pa-proj h3 { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); }
+  .pa-proj .muted { font-size: 0.9375rem; margin-bottom: auto; }
+  .pa-proj__status { font-weight: 600; font-size: 0.9375rem; padding-block: 0.875rem; }
+  .pa-way { display: flex; flex-direction: column; gap: 0.5rem; }
+  @media (min-width: 48rem) { .pa-way { min-height: 13rem; } }
+  .pa-way__n { font-size: 0.8125rem; font-weight: 600; color: var(--lichen); margin-bottom: 1.5rem; }
+  .pa-way h3 { font-size: 1.25rem; }
+  .pa-way p { font-size: 0.9375rem; }
+  .pa-give ul { list-style: none; padding: 0; display: grid; gap: 0.75rem 2rem; margin-top: 1rem; }
+  @media (min-width: 48rem) { .pa-give ul { grid-template-columns: 1fr 1fr; } }
+  .pa-give li { padding-left: 1.25rem; position: relative; }
+  .pa-give li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; background: var(--lime); border-radius: 1px; }
+  .pa-odd { display: flex; flex-direction: column; gap: 1rem; }
+  .pa-odd h3 { font-size: 1.125rem; }
+  .pa-odd ul { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+  .pa-odd li { background: rgb(233 236 226 / 0.06); border-radius: var(--r); padding: 0.625rem 0.75rem; font-size: 0.875rem; }
+  .pa-logos { border: 1px dashed rgb(20 22 15 / 0.3); background: var(--ciment); color: var(--ink-2); font-size: 0.9375rem; display: grid; place-items: center; text-align: center; min-height: 6rem; order: 2; }
+  @media (min-width: 64rem) { .pa-logos { order: 0; min-height: 12rem; } }
+</style>

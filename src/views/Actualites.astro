@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Btn from '../components/Btn.astro';
+import { type Locale } from '../site.config';
+import { routes, whatsappLink } from '../i18n/ui';
+import { actualites, fmtDate } from '../data/actualites';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const years = [...new Set(actualites.map((a) => a.d.slice(0, 4)))];
+const c = fr ? {
+  title: 'Actualités', desc: 'Journal de terrain de la WJGET : installations, formations, implantations et programmes au Bénin.',
+  tag: 'Journal de terrain', h1: 'Ce qui s’est passé sur le terrain',
+  lead: 'Installations, formations et ouvertures de bureaux, dans l’ordre où elles ont eu lieu.',
+  more: 'En savoir plus', wa: 'Recevoir les nouvelles sur WhatsApp', waMsg: 'Bonjour WJGET, je souhaite recevoir vos nouvelles de terrain sur WhatsApp.',
+  note: 'Résumés rédigés pour le concept à partir des actualités publiées par la WJGET.',
+} : {
+  title: 'News', desc: 'WJGET field log: installations, training, new offices and programmes in Benin.',
+  tag: 'Field log', h1: 'What happened in the field',
+  lead: 'Installations, training sessions and new offices, in the order they happened.',
+  more: 'Learn more', wa: 'Get field news on WhatsApp', waMsg: 'Hello WJGET, I would like to receive your field news on WhatsApp.',
+  note: 'Summaries written for this concept from the news published by WJGET.',
+};
+---
+<BaseLayout lang={lang} title={c.title} description={c.desc} alternates={routes.actualites}>
+  <PageHead tag={c.tag} title={c.h1} lead={c.lead}>
+    <div slot="actions"><Btn href={whatsappLink(lang, c.waMsg)} variant="lime" icon="whatsapp">{c.wa}</Btn></div>
+  </PageHead>
+
+  <section class="section"><div class="wrap ac-years">
+  {years.map((y) => (
+        <div class="module" role="region" aria-labelledby={`y-${y}`}>
+          <h2 class="cell cell--dark ac-year num span-2 md-6 lg-3" id={`y-${y}`}><span>{y}</span></h2>
+          <div class="ac-list span-2 md-6 lg-9">
+            {actualites.filter((a) => a.d.startsWith(y)).map((a) => (
+              <article class="cell ac">
+                <p class="ac__meta num"><time datetime={a.d}>{fmtDate(a.d, lang)}</time><span class="ac__p">{a.p[lang]}</span></p>
+                <div>
+                  <h3>{a.t[lang]}</h3>
+                  <p class="muted">{a.s[lang]}</p>
+                  {a.route && <a class="link" href={routes[a.route][lang]}>{c.more}</a>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+  ))}
+  <p class="muted ac-note">{c.note}</p>
+  </div></section>
+</BaseLayout>
+<style>
+  .ac-year { font-family: var(--font-display); font-weight: 300; font-size: clamp(2.5rem, 2rem + 3vw, 4.5rem); letter-spacing: -0.04em; line-height: 1; color: var(--craie); align-self: stretch; }
+  .ac-years { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+  @media (min-width: 64rem) { .ac-year span { position: sticky; top: 6.5rem; display: block; } }
+  .ac-list { display: grid; gap: var(--gap); }
+  .ac { display: grid; gap: 0.75rem; }
+  @media (min-width: 48rem) { .ac { grid-template-columns: 13rem 1fr; gap: 2rem; } }
+  .ac__meta { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.875rem; color: var(--ink-2); }
+  .ac__p { font-weight: 600; color: var(--olive); }
+  .ac h3 { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); margin-bottom: 0.5rem; }
+  .ac .link { margin-top: 0.25rem; }
+  .ac-note { font-size: 0.8125rem; }
+</style>

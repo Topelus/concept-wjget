@@ -1,0 +1,74 @@
+---
+import ProgrammeLayout from '../../components/ProgrammeLayout.astro';
+import type { Locale } from '../../site.config';
+import electricien from '../../assets/electricien-poteau.jpg';
+import lampadaire from '../../assets/lampadaire-crepuscule.jpg';
+import MiniGridScene from '../../components/MiniGridScene.astro';
+import MomentBand from '../../components/MomentBand.astro';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const p = fr ? {
+  meta: { title: 'Mini-réseaux et pico-centrales', description: 'Pico-centrales solaires hors réseau de 5 à 12 kW pour électrifier les localités isolées du Bénin et de la sous-région : étude, installation, exploitation.' },
+  head: { tag: 'Programme 01', title: 'Mini-réseaux et pico-centrales', lead: 'Des centrales solaires préfabriquées pour éclairer les foyers, faire tourner les ateliers et alimenter les équipements collectifs des localités que le réseau n’atteint pas.', image: electricien, alt: 'Électricien en tenue de sécurité travaillant en haut d’un poteau électrique' },
+  readouts: [
+    { v: '5–12', u: 'kW', l: 'par pico-centrale préfabriquée' },
+    { v: '3 000', l: 'pico-centrales hors réseau en projet' },
+    { v: 'On / Off', l: 'projets raccordés au réseau ou autonomes' },
+  ],
+  how: { tag: 'Comment ça marche', title: 'De l’étude à l’exploitation, un seul interlocuteur', intro: 'Nous ne livrons pas un équipement : nous portons la centrale pendant toute sa vie.', drawing: 'pico' as const, drawingLabel: 'Dessin : une pico-centrale solaire alimente une maison par une ligne aérienne',
+    steps: [
+      { t: 'Étude de faisabilité', d: 'Études techniques et socio-économiques : besoins des foyers, des ateliers et des équipements collectifs.' },
+      { t: 'Dimensionnement', d: 'Puissance de 5 à 12 kW selon les usages réels de la localité, stockage compris.' },
+      { t: 'Installation', d: 'Centrale préfabriquée posée et raccordée sur place, avec un réseau de distribution local.' },
+      { t: 'Exploitation', d: 'La WJGET exploite et entretient la centrale, et suit la consommation.' },
+    ] },
+  offers: { tag: 'Ce que nous installons', title: 'Énergie et efficacité pour les localités', items: [
+    { t: 'Pico et mini-centrales', d: 'Solaire en priorité, et aussi éolien, petite hydroélectricité ou biomasse selon le site.', spec: 'Hors réseau ou raccordées' },
+    { t: 'Lampadaires solaires intelligents', d: 'Un éclairage public autonome pour les places, les cours d’école et les pistes, sans facture d’électricité.', spec: 'Places, écoles, pistes' },
+    { t: 'Bioénergie', d: 'Valorisation énergétique des boues, des déchets ménagers et des résidus agricoles.', spec: 'Sur étude' },
+    { t: 'Compteurs et suivi', d: 'Application de suivi de la consommation en temps réel, alertes et objectifs d’économie.', spec: 'Versions Basic, Advanced et Pro' },
+    { t: 'Études pour collectivités', d: 'Faisabilité, dimensionnement et dossiers techniques pour les projets de centrales solaires.', spec: 'Communes, ONG, bailleurs' },
+    { t: 'Formation des exploitants', d: 'Les techniciens locaux sont formés à la maintenance courante de la centrale.', spec: 'Voir les formations' },
+  ] },
+  project: { tag: 'Projet à cofinancer', title: '3 000 pico-centrales pour les localités isolées', text: 'Électrifier des localités du Bénin et d’Afrique de l’Ouest et du Centre avec des centrales préfabriquées de 5 à 12 kW : éclairage des ménages, unités de production, ateliers et infrastructures socio-économiques.', readouts: [
+    { v: '3 000', l: 'pico-centrales préfabriquées' }, { v: '15–36', u: 'MW', l: 'puissance totale installée' }, { v: '5–12', u: 'kW', l: 'par localité' },
+  ], cta: 'Soutenir ce projet' },
+  contact: { title: 'Un projet de centrale pour votre localité ?', waLabel: 'Parler de votre localité sur WhatsApp', waMessage: 'Bonjour WJGET, je souhaite parler d’un projet de mini-réseau pour la localité de : ' },
+} : {
+  meta: { title: 'Mini-grids and pico power plants', description: 'Off-grid 5–12 kW solar pico plants to electrify isolated communities in Benin and the sub-region: study, installation, operation.' },
+  head: { tag: 'Programme 01', title: 'Mini-grids and pico power plants', lead: 'Prefabricated solar plants to light homes, run workshops and power shared facilities in communities the grid does not reach.', image: electricien, alt: 'Electrician in safety gear working at the top of a utility pole' },
+  readouts: [
+    { v: '5–12', u: 'kW', l: 'per prefabricated pico plant' },
+    { v: '3,000', l: 'off-grid pico plants planned' },
+    { v: 'On / Off', l: 'grid-connected or stand-alone projects' },
+  ],
+  how: { tag: 'How it works', title: 'From study to operation, one partner', intro: 'We do not just deliver equipment: we look after the plant for its whole life.', drawing: 'pico' as const, drawingLabel: 'Drawing: a solar pico plant powers a house through an overhead line',
+    steps: [
+      { t: 'Feasibility study', d: 'Technical and socio-economic studies: needs of households, workshops and shared facilities.' },
+      { t: 'Sizing', d: '5 to 12 kW depending on the community’s real uses, storage included.' },
+      { t: 'Installation', d: 'A prefabricated plant installed and connected on site, with a local distribution network.' },
+      { t: 'Operation', d: 'WJGET operates and maintains the plant and monitors consumption.' },
+    ] },
+  offers: { tag: 'What we install', title: 'Energy and efficiency for communities', items: [
+    { t: 'Pico and mini plants', d: 'Solar first, and also wind, small hydro or biomass depending on the site.', spec: 'Off-grid or connected' },
+    { t: 'Smart solar street lights', d: 'Stand-alone public lighting for squares, schoolyards and tracks, with no electricity bill.', spec: 'Squares, schools, tracks' },
+    { t: 'Bioenergy', d: 'Energy recovery from sewage sludge, household waste and crop residues.', spec: 'Subject to study' },
+    { t: 'Metering and monitoring', d: 'An app to monitor consumption in real time, with alerts and savings targets.', spec: 'Basic, Advanced and Pro' },
+    { t: 'Studies for local authorities', d: 'Feasibility, sizing and technical files for solar plant projects.', spec: 'Municipalities, NGOs, donors' },
+    { t: 'Operator training', d: 'Local technicians are trained in routine plant maintenance.', spec: 'See training' },
+  ] },
+  project: { tag: 'Project seeking co-financing', title: '3,000 pico plants for isolated communities', text: 'Electrifying communities in Benin and West and Central Africa with prefabricated 5–12 kW plants: household lighting, production units, workshops and socio-economic infrastructure.', readouts: [
+    { v: '3,000', l: 'prefabricated pico plants' }, { v: '15–36', u: 'MW', l: 'total installed capacity' }, { v: '5–12', u: 'kW', l: 'per community' },
+  ], cta: 'Support this project' },
+  contact: { title: 'A power plant project for your community?', waLabel: 'Talk about your community on WhatsApp', waMessage: 'Hello WJGET, I would like to discuss a mini-grid project for the community of: ' },
+};
+---
+<ProgrammeLayout lang={lang} route="miniReseaux" {...p}>
+  <MiniGridScene slot="how" lang={lang} />
+  <MomentBand slot="moment" image={lampadaire}
+    alt={fr ? 'Silhouettes de deux personnes près d’un lampadaire solaire au coucher du soleil' : 'Silhouettes of two people next to a solar street light at sunset'}
+    tag={fr ? 'Quand le soleil se couche' : 'When the sun goes down'}
+    title={fr ? 'La journée continue après 18 h' : 'The day goes on after 6 pm'}
+    text={fr ? 'Les batteries prennent le relais des panneaux : la boutique reste ouverte, les élèves révisent, la place reste éclairée.' : 'The batteries take over from the panels: the shop stays open, pupils can study, the square stays lit.'} />
+</ProgrammeLayout>

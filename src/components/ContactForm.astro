@@ -1,0 +1,117 @@
+---
+/**
+ * Formulaire de contact (Web3Forms).
+ * - Sans JavaScript : envoi classique puis redirection vers la page « merci ».
+ * - Avec JavaScript : envoi en arrière-plan + message de confirmation.
+ * - Sans clé Web3Forms (site.form.web3formsKey vide) : MODE DÉMO, rien n'est envoyé
+ *   (le bouton n'envoie rien sans JS : aucune donnée ne part, même dans l'URL).
+ * Anti-spam : champ piège (honeypot) `botcheck`.
+ */
+import { site, type Locale } from '../site.config';
+import { routes, useTranslations } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props { lang: Locale; subject?: string; submit?: string; messageLabel?: string; messageRequired?: boolean }
+const { lang, subject, submit, messageLabel, messageRequired = true } = Astro.props;
+const t = useTranslations(lang);
+const key = site.form.web3formsKey;
+const demo = !key;
+const redirect = new URL(routes.thanks[lang], site.url).href;
+const defaultSubject = subject ?? (lang === 'fr' ? `Nouvelle demande depuis ${site.name}` : `New request from ${site.name}`);
+---
+<form
+  class="contact-form stack"
+  action={demo ? undefined : 'https://api.web3forms.com/submit'}
+  method="post"
+  data-demo={demo ? 'true' : undefined}
+  data-msg-sending={t('form.sending')}
+  data-msg-success={t('form.success')}
+  data-msg-error={t('form.error')}
+  data-msg-demo={t('form.demo')}
+>
+  <slot name="head" />
+  {!demo && <input type="hidden" name="access_key" value={key} />}
+  <input type="hidden" name="subject" value={defaultSubject} />
+  <input type="hidden" name="from_name" value={site.name} />
+  <input type="hidden" name="redirect" value={redirect} />
+  <div class="hp-field" aria-hidden="true">
+    <label>Ne pas cocher <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="field">
+      <label for="cf-name">{t('form.name')} *</label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120" />
+    </div>
+    <div class="field">
+      <label for="cf-phone">{t('form.phone')} *</label>
+      <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+229 01 …" maxlength="30" />
+    </div>
+  </div>
+  <div class="field">
+    <label for="cf-email">{t('form.email')}</label>
+    <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="160" />
+  </div>
+  <slot />
+  <div class="field">
+    <label for="cf-message">{messageLabel ?? t('form.message')}{messageRequired && ' *'}</label>
+    <textarea id="cf-message" name="message" required={messageRequired} maxlength="3000"></textarea>
+  </div>
+  <label class="checkbox">
+    <input type="checkbox" name="consent" value="oui" required />
+    <span>{t('form.consent')} <a href={routes.privacy[lang]}>{t('form.privacy')}</a>.</span>
+  </label>
+
+  <div class="form-status" role="status" aria-live="polite"></div>
+  <button class="btn" type={demo ? 'button' : 'submit'}><span class="btn__label">{submit ?? t('form.submit')}</span><span class="btn__arrow" aria-hidden="true"><Icon name="arrow-right" /></span></button>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.contact-form').forEach((form) => {
+    const status = form.querySelector<HTMLDivElement>('.form-status')!;
+    const button = form.querySelector<HTMLButtonElement>('button.btn')!;
+    const labelEl = button.querySelector<HTMLSpanElement>('.btn__label')!;
+    const d = form.dataset;
+    const show = (kind: 'success' | 'error' | 'info', text: string) => {
+      status.className = `form-status form-status--${kind}`;
+      status.textContent = text;
+    };
+
+    if (d.demo) {
+      // Mode démo : on valide les champs puis on affiche un message, sans rien envoyer.
+      button.addEventListener('click', () => { if (form.reportValidity()) show('info', d.msgDemo!); });
+      return;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const label = labelEl.textContent;
+      button.disabled = true;
+      labelEl.textContent = d.msgSending!;
+      try {
+        const data = Object.fromEntries(new FormData(form));
+        delete (data as Record<string, unknown>).redirect;
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.success !== false) { form.reset(); show('success', d.msgSuccess!); }
+        else show('error', d.msgError!);
+      } catch {
+        show('error', d.msgError!);
+      } finally {
+        button.disabled = false;
+        labelEl.textContent = label;
+      }
+    });
+  });
+</script>
+
+<style>
+  .contact-form { height: 100%; background: var(--cellule); border-radius: var(--r); padding: clamp(1.25rem, 3vw, 2rem); }
+  .form-status:empty { display: none; }
+  .contact-form :global(.form-status--error) { border-left-color: #A3341F; }
+</style>

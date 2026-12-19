@@ -1,0 +1,70 @@
+---
+/**
+ * Mise en page commune. Polices auto-hébergées (sous-ensemble latin) :
+ * Hanken Grotesk 300 et 500 (affichage), Manrope 400 et 600 (texte).
+ */
+import '@fontsource/hanken-grotesk/latin-300.css';
+import '@fontsource/hanken-grotesk/latin-500.css';
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/manrope/latin-600.css';
+import '../styles/theme.css';
+import '../styles/global.css';
+
+import { site, type Locale } from '../site.config';
+import { htmlLang, useTranslations, kanvoLink } from '../i18n/ui';
+import SEO from '../components/SEO.astro';
+import LocalBusinessSchema from '../components/LocalBusinessSchema.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description?: string;
+  alternates?: Partial<Record<Locale, string>>;
+  image?: string;
+  noindex?: boolean;
+}
+
+const { lang, title, description = site.description[lang], alternates, image, noindex } = Astro.props;
+const t = useTranslations(lang);
+const current = alternates?.[lang];
+---
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0F110D" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>(function(){var d=document.documentElement,c=navigator.connection;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&c.saveData)){d.classList.add('js-motion');setTimeout(function(){if(!window.__motion)d.classList.remove('js-motion')},2500)}})();</script>
+    <SEO title={title} description={description} lang={lang} alternates={alternates} image={image} noindex={noindex} />
+    <LocalBusinessSchema lang={lang} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">{t('skip')}</a>
+    {site.concept.enabled && (
+      <div class="concept" role="note">
+        <span>{t('concept.banner')} {site.concept.realName}.</span>
+        <a href={kanvoLink(lang)}>{t('concept.cta')}</a>
+      </div>
+    )}
+    <Header lang={lang} alternates={alternates} current={current} />
+    <main id="contenu">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>import '../scripts/motion.ts';</script>
+  </body>
+</html>
+
+<style>
+  .concept {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1rem;
+    padding: 0.5rem var(--pad); font-size: 0.8125rem; line-height: 1.4; text-align: center;
+    background: var(--cellule); color: var(--ink-2); border-bottom: 1px solid rgb(20 22 15 / 0.1);
+  }
+  .concept a { color: var(--olive); font-weight: 600; }
+</style>

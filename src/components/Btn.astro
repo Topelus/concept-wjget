@@ -1,0 +1,10 @@
+---
+/** Bouton à cellule-flèche : un rectangle plein + une cellule carrée accolée qui porte la flèche. */
+import Icon from './Icon.astro';
+interface Props { href: string; variant?: 'ink' | 'lime'; full?: boolean; external?: boolean; class?: string; icon?: string }
+const { href, variant = 'ink', full = false, external = false, class: cls = '', icon = 'arrow-right' } = Astro.props;
+---
+<a class:list={['btn', variant === 'lime' && 'btn--lime', full && 'btn--full', cls]} href={href} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+  <span class="btn__label"><slot /></span>
+  <span class="btn__arrow" aria-hidden="true"><Icon name={icon} /></span>
+</a>

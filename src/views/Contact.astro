@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import { site, type Locale } from '../site.config';
+import { routes, whatsappLink } from '../i18n/ui';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const k = site.contact;
+const c = fr ? {
+  title: 'Contact', desc: 'Contacter la WJGET : WhatsApp, téléphone, e-mail et formulaire. Pompes, centrales, formations et partenariats.',
+  tag: 'Contact', h1: 'Une question sur une pompe, une formation ou un partenariat ?', lead: 'Le plus rapide, c’est WhatsApp. Vous pouvez aussi appeler, écrire un e-mail ou remplir le formulaire.',
+  topics: [
+    { t: 'Un devis de pompe solaire', m: 'Bonjour WJGET, je souhaite un devis pour une pompe solaire.' },
+    { t: 'Un projet de mini-réseau', m: 'Bonjour WJGET, je souhaite parler d’un projet de mini-réseau.' },
+    { t: 'Une formation', m: 'Bonjour WJGET, je souhaite m’inscrire à une formation.' },
+    { t: 'Un partenariat', m: 'Bonjour WJGET, je représente une organisation intéressée par vos projets.' },
+  ],
+  waH: 'Écrire sur WhatsApp à propos de…', call: 'Appeler', mail: 'Écrire un e-mail', fb: 'Page Facebook',
+  offices: 'Bureaux', officesList: ['Succursales : Littoral, Ouémé, Atlantique, Plateau', 'Bureau des Collines : Dassa-Zoumè', 'Siège : à confirmer (Sèmè-Podji, Ouémé)'],
+  formH: 'Formulaire', subject: 'Objet', subjects: ['Pompe ou irrigation', 'Mini-réseau ou centrale', 'Froid solaire', 'Formation', 'Partenariat', 'Autre'], choose: 'Choisir…',
+} : {
+  title: 'Contact', desc: 'Contact WJGET: WhatsApp, phone, email and form. Pumps, power plants, training and partnerships.',
+  tag: 'Contact', h1: 'A question about a pump, training or a partnership?', lead: 'WhatsApp is the fastest. You can also call, send an email or fill in the form.',
+  topics: [
+    { t: 'A solar pump quote', m: 'Hello WJGET, I would like a quote for a solar pump.' },
+    { t: 'A mini-grid project', m: 'Hello WJGET, I would like to discuss a mini-grid project.' },
+    { t: 'Training', m: 'Hello WJGET, I would like to sign up for training.' },
+    { t: 'A partnership', m: 'Hello WJGET, I represent an organisation interested in your projects.' },
+  ],
+  waH: 'Message us on WhatsApp about…', call: 'Call', mail: 'Send an email', fb: 'Facebook page',
+  offices: 'Offices', officesList: ['Branches: Littoral, Ouémé, Atlantique, Plateau', 'Collines office: Dassa-Zoumè', 'Head office: to be confirmed (Sèmè-Podji, Ouémé)'],
+  formH: 'Form', subject: 'Subject', subjects: ['Pump or irrigation', 'Mini-grid or power plant', 'Solar cooling', 'Training', 'Partnership', 'Other'], choose: 'Choose…',
+};
+---
+<BaseLayout lang={lang} title={c.title} description={c.desc} alternates={routes.contact}>
+  <PageHead tag={c.tag} title={c.h1} lead={c.lead} />
+  <section class="section">
+    <div class="wrap">
+      <div class="module">
+        <div class="ct-side span-2 md-6 lg-5">
+          <div class="cell cell--lime ct-wa">
+            <p class="ct-wa__h"><Icon name="whatsapp" /> {c.waH}</p>
+            <ul>{c.topics.map((t) => <li><a href={whatsappLink(lang, t.m)}><span>{t.t}</span><Icon name="arrow-up-right" /></a></li>)}</ul>
+            <p class="num ct-wa__n">{k.phone2Display}</p>
+          </div>
+          <a class="cell ct-line" href={`tel:${k.phone}`}><Icon name="phone" /><span><b>{c.call}</b><span class="num">{k.phoneDisplay}</span></span></a>
+          <a class="cell ct-line" href={`mailto:${k.email}`}><Icon name="mail" /><span><b>{c.mail}</b><span>{k.email}</span></span></a>
+          {site.social.facebook && <a class="cell ct-line" href={site.social.facebook} target="_blank" rel="noopener"><Icon name="facebook" /><span><b>{c.fb}</b><span>facebook.com/wjget</span></span></a>}
+          <div class="cell ct-off"><p class="tag">{c.offices}</p><ul>{c.officesList.map((o) => <li>{o}</li>)}</ul></div>
+        </div>
+        <div class="span-2 md-6 lg-7">
+          <ContactForm lang={lang} subject={fr ? 'Message depuis le concept WJGET' : 'Message from the WJGET concept'}>
+            <h2 slot="head" class="ct-formh">{c.formH}</h2>
+            <div class="field">
+              <label for="cf-sub">{c.subject}</label>
+              <select id="cf-sub" name="objet"><option value="">{c.choose}</option>{c.subjects.map((s) => <option>{s}</option>)}</select>
+            </div>
+          </ContactForm>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .ct-side { display: grid; gap: var(--gap); align-content: start; }
+  .ct-wa { display: flex; flex-direction: column; gap: 1rem; }
+  .ct-wa__h { display: flex; align-items: center; gap: 0.625rem; font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; }
+  .ct-wa__h :global(svg) { width: 24px; height: 24px; }
+  .ct-wa ul { list-style: none; padding: 0; display: grid; gap: var(--gap); }
+  .ct-wa a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 48px; padding: 0.5rem 0.875rem; border-radius: var(--r); background: rgb(15 17 13 / 0.08); color: var(--noir); text-decoration: none; font-weight: 600; transition: background-color 160ms var(--ease); }
+  .ct-wa a:hover { background: var(--noir); color: var(--lime); }
+  .ct-wa a :global(svg) { width: 18px; height: 18px; flex: none; }
+  .ct-wa__n { font-size: 0.875rem; color: rgb(15 17 13 / 0.75); }
+  .ct-line { display: flex; align-items: center; gap: 0.875rem; text-decoration: none; color: var(--ink); transition: background-color 160ms var(--ease); }
+  .ct-line:hover { background: #fff; }
+  .ct-line > :global(svg) { width: 22px; height: 22px; color: var(--ink-2); flex: none; }
+  .ct-line > span { display: grid; gap: 0.125rem; }
+  .ct-line > span > span { color: var(--ink-2); font-size: 0.9375rem; overflow-wrap: anywhere; }
+  .ct-off ul { list-style: none; padding: 0; display: grid; gap: 0.375rem; font-size: 0.9375rem; color: var(--ink-2); margin-top: 0.75rem; }
+  .ct-formh { font-size: 1.375rem; }
+</style>

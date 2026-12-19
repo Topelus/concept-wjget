@@ -1,0 +1,79 @@
+---
+/**
+ * Dessins techniques au trait (SVG maison) : pico-centrale, motopompe SF2, camion frigorifique.
+ * Monochromes (currentColor) ; seules les cellules des panneaux sont marquées par l'accent.
+ */
+interface Props { name: 'pico' | 'sf2' | 'camion'; label: string }
+const { name, label } = Astro.props;
+
+/** Lignes de cellules dans un panneau en parallélogramme (a,b : bord bas ; c,d : bord haut). */
+function cells(a: number[], b: number[], d: number[], c: number[], cols: number, rows: number) {
+  const L: string[] = [];
+  for (let i = 1; i < cols; i++) {
+    const t = i / cols;
+    const x1 = a[0] + (b[0] - a[0]) * t, y1 = a[1] + (b[1] - a[1]) * t;
+    const x2 = d[0] + (c[0] - d[0]) * t, y2 = d[1] + (c[1] - d[1]) * t;
+    L.push(`M${x1} ${y1}L${x2} ${y2}`);
+  }
+  for (let j = 1; j < rows; j++) {
+    const t = j / rows;
+    const x1 = a[0] + (d[0] - a[0]) * t, y1 = a[1] + (d[1] - a[1]) * t;
+    const x2 = b[0] + (c[0] - b[0]) * t, y2 = b[1] + (c[1] - b[1]) * t;
+    L.push(`M${x1} ${y1}L${x2} ${y2}`);
+  }
+  return L.join('');
+}
+const panel = (a: number[], b: number[], c: number[], d: number[], cols: number, rows: number) => ({
+  outline: `M${a}L${b}L${c}L${d}Z`.replace(/,/g, ' '),
+  grid: cells(a, b, d, c, cols, rows),
+});
+const pPico = panel([28, 112], [156, 112], [176, 70], [48, 70], 8, 3);
+const pSf2 = panel([34, 124], [118, 124], [134, 82], [50, 82], 5, 3);
+const pTruck = panel([78, 112], [242, 112], [236, 98], [84, 98], 10, 1);
+---
+<svg class="drw" viewBox="0 0 360 220" role="img" aria-label={label}>
+  <line x1="8" y1="196" x2="352" y2="196" class="drw__ground" />
+  {name === 'pico' && (
+    <g>
+      <path d={pPico.outline} class="drw__panel" /><path d={pPico.grid} class="drw__cells" />
+      <path d="M44 112V196M140 112V196M60 70L44 112M164 70L140 112" />
+      <rect x="182" y="140" width="72" height="56" rx="2" /><path d="M200 196V160H220V196M232 152H246" />
+      <path d="M156 100Q170 120 182 150" class="drw__wire" />
+      <path d="M284 196V64M268 76H300" /><path d="M254 150Q270 110 284 78" class="drw__wire" />
+      <path d="M300 78Q318 110 330 150" class="drw__wire" />
+      <path d="M314 196V160L332 146L350 160V196Z" /><rect x="326" y="166" width="12" height="12" rx="1" class="drw__lit" />
+    </g>
+  )}
+  {name === 'sf2' && (
+    <g>
+      <path d={pSf2.outline} class="drw__panel" /><path d={pSf2.grid} class="drw__cells" />
+      <path d="M48 124V196M110 124V196M128 82L110 124" />
+      <path d="M118 112C138 128 146 150 160 160" class="drw__wire" />
+      <rect x="160" y="150" width="58" height="36" rx="2" /><circle cx="189" cy="132" r="22" /><circle cx="189" cy="132" r="3" />
+      <path d="M189 132L208 168" />
+      <path d="M170 186C160 200 140 204 118 204" class="drw__wire" /><ellipse cx="96" cy="206" rx="30" ry="6" />
+      <path d="M218 172H300" /><path d="M300 172V180" />
+      <path d="M290 186q4 4 0 8M300 186q4 4 0 8M310 186q4 4 0 8" class="drw__water" />
+      <path d="M318 196l6-14 6 14M334 196l6-18 6 18M350 196l4-10" />
+    </g>
+  )}
+  {name === 'camion' && (
+    <g>
+      <path d={pTruck.outline} class="drw__panel" /><path d={pTruck.grid} class="drw__cells" />
+      <rect x="74" y="114" width="172" height="70" rx="2" />
+      <path d="M160 132V166M145 140L175 158M175 140L145 158" class="drw__cold" />
+      <path d="M252 184V138H284L308 164V184Z" /><path d="M262 146H282L298 164H262Z" />
+      <circle cx="112" cy="190" r="12" /><circle cx="212" cy="190" r="12" /><circle cx="284" cy="190" r="12" />
+    </g>
+  )}
+</svg>
+<style>
+  .drw { width: 100%; height: auto; color: inherit; }
+  .drw :global(path), .drw :global(rect), .drw :global(circle), .drw :global(ellipse), .drw :global(line) { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .drw .drw__ground { stroke-opacity: 0.4; }
+  .drw .drw__panel { stroke-width: 2; }
+  .drw .drw__cells { stroke-opacity: 0.55; stroke-width: 1; }
+  .drw .drw__wire { stroke-dasharray: 3 4; }
+  .drw .drw__lit { fill: var(--lime); stroke: currentColor; }
+  .drw .drw__water { stroke-opacity: 0.7; }
+</style>

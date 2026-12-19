@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Readout from '../components/Readout.astro';
+import Btn from '../components/Btn.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { type Locale } from '../site.config';
+import { routes, whatsappLink } from '../i18n/ui';
+import toit from '../assets/installation-toit.jpg';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const departements = ['Alibori', 'Atacora', 'Atlantique', 'Borgou', 'Collines', 'Couffo', 'Donga', 'Littoral', 'Mono', 'Ouémé', 'Plateau', 'Zou'];
+const c = fr ? {
+  title: 'Formations', desc: 'Formations pratiques au métier d’installateur solaire et de technico-commercial, dans tous les départements du Bénin. Candidature en ligne.',
+  tag: 'Formations', h1: 'Devenir installateur solaire', lead: 'Des formations pratiques au dimensionnement, à la pose et à la vente, ouvertes aux jeunes et aux artisans, dans tous les départements du Bénin.',
+  apply: 'Candidater en ligne', ask: 'Poser une question',
+  r: [{ v: '12', l: 'départements visés par les formations' }, { v: '3 000–5 000', l: 'installateurs à former : l’objectif annoncé' }],
+  tracksTag: 'Les parcours', tracksH: 'Quatre parcours, un même terrain',
+  tracksP: 'Durées, dates et frais de chaque session : à confirmer avec la WJGET.',
+  tracks: [
+    { t: 'Installateur solaire', who: 'Jeunes, électriciens, artisans', d: 'Dimensionner un système, poser les panneaux, câbler, mettre en service et entretenir.' },
+    { t: 'Technico-commercial', who: 'Vendeurs, revendeurs', d: 'Comprendre le matériel, conseiller le client, établir un devis et suivre le service après-vente.' },
+    { t: 'Installatrice solaire', who: 'Filles mères, jeunes femmes', d: 'Le parcours complet du programme 04 : formation, installation, suivi, mentorat et boutique.', route: 'installatrices' as const },
+    { t: 'Exploitant de pico-centrale', who: 'Techniciens des localités', d: 'Maintenance courante, suivi de la production et de la consommation d’une centrale.', route: 'miniReseaux' as const },
+  ],
+  more: 'Voir le programme',
+  stepsTag: 'Candidater', stepsH: 'Trois étapes, sans fichier à télécharger',
+  steps: [
+    { t: 'Remplir le formulaire', d: 'Vos coordonnées, votre département et le parcours qui vous intéresse.' },
+    { t: 'Être rappelé', d: 'L’équipe vous rappelle pour vérifier le parcours et vous donner la date de la prochaine session.' },
+    { t: 'Rejoindre la session', d: 'La formation a lieu dans votre département ou dans le plus proche.' },
+  ],
+  formH: 'Formulaire de candidature', dept: 'Département', track: 'Parcours souhaité', choose: 'Choisir…', msg: 'Votre expérience (facultatif)', submit: 'Envoyer ma candidature',
+  last: 'Dernière session publiée : technico-commerciaux du Nord, à Parakou (Centre Don Bosco), en septembre 2020.',
+  waMsg: 'Bonjour WJGET, j’ai une question sur les formations : ',
+} : {
+  title: 'Training', desc: 'Hands-on training to become a solar installer or sales technician, in every department of Benin. Apply online.',
+  tag: 'Training', h1: 'Become a solar installer', lead: 'Hands-on training in sizing, installation and sales, open to young people and craftspeople, in every department of Benin.',
+  apply: 'Apply online', ask: 'Ask a question',
+  r: [{ v: '12', l: 'departments covered by the training' }, { v: '3,000–5,000', l: 'installers to train: the stated target' }],
+  tracksTag: 'Tracks', tracksH: 'Four tracks, one field',
+  tracksP: 'Duration, dates and fees of each session: to be confirmed with WJGET.',
+  tracks: [
+    { t: 'Solar installer', who: 'Young people, electricians, craftspeople', d: 'Size a system, mount panels, wire, commission and maintain.' },
+    { t: 'Sales technician', who: 'Sellers, resellers', d: 'Understand the equipment, advise customers, quote and follow up after-sales.' },
+    { t: 'Woman solar installer', who: 'Young mothers, young women', d: 'The full pathway of programme 04: training, installation, follow-up, mentoring and shop.', route: 'installatrices' as const },
+    { t: 'Pico plant operator', who: 'Community technicians', d: 'Routine maintenance, monitoring of production and consumption of a plant.', route: 'miniReseaux' as const },
+  ],
+  more: 'See the programme',
+  stepsTag: 'Apply', stepsH: 'Three steps, no file to download',
+  steps: [
+    { t: 'Fill in the form', d: 'Your details, your department and the track you are interested in.' },
+    { t: 'Get a call back', d: 'The team calls you back to check the track and give you the next session date.' },
+    { t: 'Join the session', d: 'Training takes place in your department or the nearest one.' },
+  ],
+  formH: 'Application form', dept: 'Department', track: 'Preferred track', choose: 'Choose…', msg: 'Your experience (optional)', submit: 'Send my application',
+  last: 'Last published session: northern sales technicians, in Parakou (Don Bosco centre), September 2020.',
+  waMsg: 'Hello WJGET, I have a question about your training: ',
+};
+---
+<BaseLayout lang={lang} title={c.title} description={c.desc} alternates={routes.formations}>
+  <PageHead tag={c.tag} title={c.h1} lead={c.lead} image={toit} alt={fr ? 'Installateur posant des panneaux solaires sur un toit' : 'Installer mounting solar panels on a roof'}>
+    <Fragment slot="actions"><Btn href="#candidature" variant="lime">{c.apply}</Btn><a class="link" href={whatsappLink(lang, c.waMsg)}>{c.ask}</a></Fragment>
+    <Fragment slot="readouts">{c.r.map((r) => <Readout dark class="span-1 md-3 lg-6" value={r.v} label={r.l} />)}</Fragment>
+  </PageHead>
+
+  <section class="section" aria-labelledby="tr-h">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="tag">{c.tracksTag}</p><h2 id="tr-h">{c.tracksH}</h2></div><p>{c.tracksP}</p></div>
+      <div class="module">
+        {c.tracks.map((t, i) => (
+          <article class="cell fo-track span-2 md-3 lg-3">
+            <span class="num fo-track__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{t.t}</h3>
+            <p class="fo-track__who">{t.who}</p>
+            <p class="muted">{t.d}</p>
+            {t.route && <a class="link" href={routes[t.route][lang]}>{c.more}</a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush" id="candidature" aria-labelledby="ap-h">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="tag">{c.stepsTag}</p><h2 id="ap-h">{c.stepsH}</h2></div></div>
+      <div class="module">
+        <ol class="fo-steps span-2 md-6 lg-5">
+          {c.steps.map((s, i) => (
+            <li class="cell fo-step"><span class="num fo-step__n">{i + 1}</span><div><h3>{s.t}</h3><p class="muted">{s.d}</p></div></li>
+          ))}
+          <li class="cell cell--dark fo-last"><p>{c.last}</p></li>
+        </ol>
+        <div class="span-2 md-6 lg-7">
+          <ContactForm lang={lang} subject={fr ? 'Candidature formation (concept WJGET)' : 'Training application (WJGET concept)'} submit={c.submit} messageLabel={c.msg} messageRequired={false}>
+            <h3 slot="head" class="fo-formh">{c.formH}</h3>
+            <div class="grid grid--2">
+              <div class="field">
+                <label for="cf-dept">{c.dept} *</label>
+                <select id="cf-dept" name="departement" required>
+                  <option value="">{c.choose}</option>
+                  {departements.map((d) => <option>{d}</option>)}
+                </select>
+              </div>
+              <div class="field">
+                <label for="cf-track">{c.track} *</label>
+                <select id="cf-track" name="parcours" required>
+                  <option value="">{c.choose}</option>
+                  {c.tracks.map((t) => <option>{t.t}</option>)}
+                </select>
+              </div>
+            </div>
+          </ContactForm>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .fo-track { display: flex; flex-direction: column; gap: 0.5rem; }
+  @media (min-width: 48rem) { .fo-track { min-height: 17rem; } }
+  .fo-track__n { font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); margin-bottom: 1.25rem; }
+  .fo-track h3 { font-size: 1.25rem; }
+  .fo-track__who { font-size: 0.875rem; font-weight: 600; color: var(--olive); }
+  .fo-track .muted { font-size: 0.9375rem; margin-bottom: auto; }
+  .fo-steps { list-style: none; padding: 0; display: grid; gap: var(--gap); grid-template-rows: repeat(3, auto) 1fr; }
+  .fo-step { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; }
+  .fo-step__n { font-family: var(--font-display); font-weight: 300; font-size: 2rem; line-height: 1; }
+  .fo-step h3 { font-size: 1.125rem; margin-bottom: 0.25rem; }
+  .fo-step p { font-size: 0.9375rem; }
+  .fo-last { font-size: 0.9375rem; color: var(--lichen); }
+  .fo-formh { font-size: 1.375rem; }
+</style>

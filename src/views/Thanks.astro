@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Btn from '../components/Btn.astro';
+import type { Locale } from '../site.config';
+import { routes, whatsappLink } from '../i18n/ui';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+---
+<BaseLayout lang={lang} title={fr ? 'Merci' : 'Thank you'} alternates={routes.thanks} noindex>
+  <PageHead tag={fr ? 'Message envoyé' : 'Message sent'} title={fr ? 'Merci, votre message est bien parti' : 'Thank you, your message has been sent'} lead={fr ? 'L’équipe vous répond dès que possible. Pour une demande urgente, écrivez sur WhatsApp.' : 'The team will get back to you as soon as possible. For urgent requests, message us on WhatsApp.'}>
+    <Fragment slot="actions">
+      <Btn href={whatsappLink(lang)} variant="lime" icon="whatsapp">{fr ? 'Écrire sur WhatsApp' : 'Message on WhatsApp'}</Btn>
+      <a class="link" href={routes.home[lang]}>{fr ? 'Retour à l’accueil' : 'Back to home'}</a>
+    </Fragment>
+  </PageHead>
+</BaseLayout>

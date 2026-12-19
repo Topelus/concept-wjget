@@ -1,0 +1,58 @@
+---
+import ProgrammeLayout from '../../components/ProgrammeLayout.astro';
+import type { Locale } from '../../site.config';
+import technicienne from '../../assets/technicienne.jpg';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const p = fr ? {
+  meta: { title: 'Installatrices solaires', description: 'Former des filles mères et des filles sorties de l’exploitation aux métiers du solaire, puis les installer à leur compte dans leur localité.' },
+  head: { tag: 'Programme 04 · avec la Fondation Joseph The Worker', title: 'Installatrices solaires', lead: 'Des filles mères et des filles sorties de l’exploitation sexuelle apprennent le métier d’installatrice. Elles repartent avec un équipement, un suivi et une boutique dans leur localité : c’est elles qui portent l’énergie jusqu’au dernier kilomètre.', image: technicienne, alt: 'Technicienne au travail sur une armoire électrique' },
+  readouts: [
+    { v: '30', u: '/ 1 500', l: 'filles mères formées lors de la première session (2021)', g: 0.02 },
+    { v: '1 500', l: 'installatrices à former : l’objectif du programme' },
+  ],
+  how: { tag: 'Le parcours', title: 'Cinq étapes, de la formation à la boutique', intro: 'Le programme ne s’arrête pas au certificat : chaque installatrice est accompagnée jusqu’à ce que son activité tienne seule.',
+    steps: [
+      { t: 'Formation', d: 'Les bases du solaire : dimensionnement, pose, sécurité, vente.' },
+      { t: 'Installation', d: 'Chantiers réels encadrés, chez des clients de sa localité.' },
+      { t: 'Suivi', d: 'Un suivi après la formation pour lever les blocages techniques.' },
+      { t: 'Mentorat', d: 'Une marraine ou un parrain pour la gestion et la relation client.' },
+      { t: 'Boutique', d: 'Un point de vente pour vendre, installer et assurer le service après-vente.' },
+    ] },
+  offers: { tag: 'Ce que le programme apporte', title: 'Un métier, un revenu, un réseau', items: [
+    { t: 'Un métier qualifié', d: 'Installatrice et technico-commerciale en énergies renouvelables, un métier demandé.', spec: 'Formation pratique' },
+    { t: 'Une activité à son compte', d: 'Équipement de départ et boutique de proximité, pour vivre de son travail dans sa localité.', spec: 'Boutique et SAV' },
+    { t: 'Un réseau régional', d: 'Le réseau de femmes technico-commerciales s’étend en Afrique de l’Ouest et du Centre.', spec: 'Afrique de l’Ouest et du Centre' },
+  ] },
+  project: { tag: 'Soutenir le programme', title: 'De 30 à 1 500 installatrices', text: 'Chaque nouvelle promotion a besoin de formatrices, de matériel de chantier, de kits de départ et de boutiques. Le programme est porté avec la Fondation Joseph The Worker / Structure Lazarienne.', readouts: [
+    { v: '30', u: '/ 1 500', l: 'installatrices formées', g: 0.02 }, { v: '5', l: 'étapes d’accompagnement' }, { v: '1', l: 'boutique par installatrice' },
+  ], cta: 'Parrainer une installatrice' },
+  contact: { title: 'Candidater ou recommander une jeune femme', waLabel: 'Écrire au programme sur WhatsApp', waMessage: 'Bonjour WJGET, je vous écris au sujet du programme Installatrices solaires : ' },
+} : {
+  meta: { title: 'Women solar installers', description: 'Training young mothers and girls who escaped exploitation in solar trades, then setting them up in business in their community.' },
+  head: { tag: 'Programme 04 · with the Joseph The Worker Foundation', title: 'Women solar installers', lead: 'Young mothers and girls who escaped sexual exploitation learn to become installers. They leave with equipment, follow-up and a shop in their community: they are the ones who carry energy to the last mile.', image: technicienne, alt: 'Technician working on an electrical cabinet' },
+  readouts: [
+    { v: '30', u: '/ 1,500', l: 'young mothers trained in the first session (2021)', g: 0.02 },
+    { v: '1,500', l: 'installers to train: the programme target' },
+  ],
+  how: { tag: 'The pathway', title: 'Five steps, from training to shop', intro: 'The programme does not stop at the certificate: each installer is supported until her business stands on its own.',
+    steps: [
+      { t: 'Training', d: 'Solar basics: sizing, installation, safety, sales.' },
+      { t: 'Installation', d: 'Supervised real jobs for customers in her community.' },
+      { t: 'Follow-up', d: 'Post-training follow-up to solve technical issues.' },
+      { t: 'Mentoring', d: 'A mentor for management and customer relations.' },
+      { t: 'Shop', d: 'A shop to sell, install and provide after-sales service.' },
+    ] },
+  offers: { tag: 'What the programme brings', title: 'A trade, an income, a network', items: [
+    { t: 'A skilled trade', d: 'Renewable energy installer and sales technician, a trade in demand.', spec: 'Hands-on training' },
+    { t: 'Her own business', d: 'Starter equipment and a local shop, to make a living in her community.', spec: 'Shop and after-sales' },
+    { t: 'A regional network', d: 'The network of women sales technicians is spreading across West and Central Africa.', spec: 'West and Central Africa' },
+  ] },
+  project: { tag: 'Support the programme', title: 'From 30 to 1,500 installers', text: 'Each new cohort needs trainers, site equipment, starter kits and shops. The programme is run with the Joseph The Worker Foundation / Structure Lazarienne.', readouts: [
+    { v: '30', u: '/ 1,500', l: 'installers trained', g: 0.02 }, { v: '5', l: 'support steps' }, { v: '1', l: 'shop per installer' },
+  ], cta: 'Sponsor an installer' },
+  contact: { title: 'Apply or recommend a young woman', waLabel: 'Message the programme on WhatsApp', waMessage: 'Hello WJGET, I am writing about the Women solar installers programme: ' },
+};
+---
+<ProgrammeLayout lang={lang} route="installatrices" {...p} />

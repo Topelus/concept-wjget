@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Readout from '../components/Readout.astro';
+import Network from '../components/Network.astro';
+import Btn from '../components/Btn.astro';
+import { site, type Locale } from '../site.config';
+import { routes } from '../i18n/ui';
+import puits from '../assets/panneau-puits.jpg';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const c = fr ? {
+  title: 'À propos', desc: 'La WJGET, société béninoise d’ingénierie solaire, et la Fondation Joseph The Worker : plus de 15 ans d’action pour l’énergie et l’eau.',
+  tag: 'À propos', h1: 'Une société et une fondation, un même terrain', lead: 'World Jolly Generation Engineering and Trading (WJGET) est une SARL béninoise créée pour prolonger plus de 15 ans d’action de la Fondation Joseph The Worker / Structure Lazarienne.',
+  r: [{ v: '15+', u: 'ans', l: 'd’action de la fondation dans les énergies renouvelables' }, { v: '5', l: 'départements avec une succursale ou un bureau' }],
+  eTag: 'Deux structures', eH: 'Qui fait quoi',
+  entities: [
+    { t: 'WJGET SARL', d: 'La société : études, installation, vente et exploitation. Mini-réseaux, pompes solaires, froid solaire, éclairage public, efficacité énergétique.', tags: ['Ingénierie', 'Commerce', 'Exploitation'] },
+    { t: 'Fondation Joseph The Worker', d: 'La fondation : le volet social. Formation des filles mères et des filles sorties de l’exploitation, plaidoyer pour la jeunesse.', tags: ['Formation', 'Inclusion', 'Plaidoyer'] },
+  ],
+  motto: 'Des actions plus que des discours', mottoNote: 'La devise de la WJGET',
+  vTag: 'Vision', vH: 'Ce que nous voulons voir',
+  vision: 'Un monde où l’énergie et l’eau sont produites et consommées de façon durable, intelligente et rationnelle.',
+  goals: ['Sensibiliser à l’usage rationnel de l’énergie et de l’eau', 'Développer les réseaux intelligents et le suivi de la consommation', 'Donner accès aux énergies renouvelables', 'Réduire la précarité énergétique', 'Contribuer aux objectifs de développement durable'],
+  nTag: 'Implantations', nH: 'Du Littoral à l’Alibori', nP: 'Succursales dans le Sud, un bureau à Dassa-Zoumè, des formations à Parakou, et une extension annoncée vers le Nord puis la sous-région.',
+  tTag: 'Repères', tH: 'Quelques dates publiées',
+  timeline: [
+    { y: '2020', t: 'Bureau dans les Collines, à Dassa-Zoumè, après les succursales du Sud' },
+    { y: '2020', t: 'Formation des technico-commerciaux du Nord à Parakou' },
+    { y: '2021', t: 'Première promotion de 30 installatrices solaires' },
+    { y: '2021', t: 'Réfrigérateur solaire installé au camp militaire de Dassa-Zoumè' },
+    { y: '2022', t: 'Le réseau de technico-commerciales vise l’Afrique de l’Ouest et du Centre' },
+  ],
+  cta: 'Nous contacter', partners: 'Espace partenaires',
+} : {
+  title: 'About', desc: 'WJGET, a Beninese solar engineering company, and the Joseph The Worker Foundation: over 15 years of action for energy and water.',
+  tag: 'About', h1: 'A company and a foundation, one field', lead: 'World Jolly Generation Engineering and Trading (WJGET) is a Beninese limited company created to extend more than 15 years of work by the Joseph The Worker Foundation / Structure Lazarienne.',
+  r: [{ v: '15+', u: 'years', l: 'of renewable energy work by the foundation' }, { v: '5', l: 'departments with a branch or office' }],
+  eTag: 'Two organisations', eH: 'Who does what',
+  entities: [
+    { t: 'WJGET SARL', d: 'The company: studies, installation, sales and operation. Mini-grids, solar pumps, solar cooling, street lighting, energy efficiency.', tags: ['Engineering', 'Trade', 'Operation'] },
+    { t: 'Joseph The Worker Foundation', d: 'The foundation: the social side. Training young mothers and girls who escaped exploitation, advocacy for young people.', tags: ['Training', 'Inclusion', 'Advocacy'] },
+  ],
+  motto: 'Actions, not just words', mottoNote: 'WJGET’s motto',
+  vTag: 'Vision', vH: 'What we want to see',
+  vision: 'A world where energy and water are produced and consumed in a sustainable, smart and rational way.',
+  goals: ['Raise awareness of the rational use of energy and water', 'Develop smart grids and consumption monitoring', 'Give access to renewable energy', 'Reduce energy poverty', 'Contribute to the Sustainable Development Goals'],
+  nTag: 'Locations', nH: 'From Littoral to Alibori', nP: 'Branches in the south, an office in Dassa-Zoumè, training in Parakou, and a planned extension to the north and then the sub-region.',
+  tTag: 'Milestones', tH: 'Some published dates',
+  timeline: [
+    { y: '2020', t: 'Office in the Collines, in Dassa-Zoumè, after the southern branches' },
+    { y: '2020', t: 'Northern sales technicians trained in Parakou' },
+    { y: '2021', t: 'First cohort of 30 women solar installers' },
+    { y: '2021', t: 'Solar fridge installed at the Dassa-Zoumè military camp' },
+    { y: '2022', t: 'The network of women sales technicians aims at West and Central Africa' },
+  ],
+  cta: 'Contact us', partners: 'Partners area',
+};
+---
+<BaseLayout lang={lang} title={c.title} description={c.desc} alternates={routes.apropos}>
+  <PageHead tag={c.tag} title={c.h1} lead={c.lead} image={puits} alt={fr ? 'Panneau solaire posé près d’un puits en construction' : 'Solar panel next to a well under construction'}>
+    <Fragment slot="readouts">{c.r.map((r) => <Readout dark class="span-1 md-3 lg-6" value={r.v} unit={r.u} label={r.l} />)}</Fragment>
+  </PageHead>
+
+  <section class="section" aria-labelledby="ae-h">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="tag">{c.eTag}</p><h2 id="ae-h">{c.eH}</h2></div></div>
+      <div class="module">
+        {c.entities.map((e) => (
+          <article class="cell ab-ent span-2 md-3 lg-6">
+            <h3>{e.t}</h3><p class="muted">{e.d}</p>
+            <ul>{e.tags.map((t) => <li>{t}</li>)}</ul>
+          </article>
+        ))}
+        <blockquote class="cell cell--lime ab-motto span-2 md-6 lg-12"><p>{c.motto}</p><footer>{c.mottoNote}</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush" aria-labelledby="av-h">
+    <div class="wrap">
+      <div class="module">
+        <div class="cell ab-vision span-2 md-6 lg-5"><p class="tag">{c.vTag}</p><h2 id="av-h">{c.vH}</h2><p class="ab-vision__q">{c.vision}</p></div>
+        <ol class="ab-goals span-2 md-6 lg-7">
+          {c.goals.map((g, i) => <li class="cell"><span class="num">{String(i + 1).padStart(2, '0')}</span>{g}</li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section is-dark" aria-labelledby="an-h">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="tag">{c.nTag}</p><h2 id="an-h">{c.nH}</h2></div><p>{c.nP}</p></div>
+      <div class="module">
+        <div class="cell span-2 md-6 lg-7 ab-net"><Network lang={lang} /></div>
+        <div class="ab-tl span-2 md-6 lg-5">
+          <p class="cell"><span class="tag">{c.tTag}</span></p>
+          {c.timeline.map((t) => <p class="cell ab-tl__i"><span class="num ab-tl__y">{t.y}</span><span>{t.t}</span></p>)}
+          <div class="cell ab-tl__cta"><Btn href={routes.contact[lang]} variant="lime">{c.cta}</Btn><a class="link" href={routes.partenaires[lang]}>{c.partners}</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .ab-ent { display: flex; flex-direction: column; gap: 0.75rem; min-height: 15rem; }
+  .ab-ent h3 { font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem); font-weight: 500; }
+  .ab-ent ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--gap); margin-top: auto; }
+  .ab-ent li { font-size: 0.8125rem; font-weight: 600; padding: 0.375rem 0.625rem; border-radius: var(--r); background: var(--ciment); }
+  .ab-motto { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; padding-block: clamp(2rem, 4vw, 3.5rem); }
+  .ab-motto p { font-family: var(--font-display); font-weight: 300; font-size: clamp(2rem, 1.2rem + 3.6vw, 4.5rem); line-height: 1; letter-spacing: -0.04em; }
+  .ab-motto footer { font-size: 0.875rem; font-weight: 600; }
+  .ab-vision { display: flex; flex-direction: column; gap: 0.75rem; }
+  .ab-vision__q { margin-top: auto; padding-top: 2rem; font-family: var(--font-display); font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); line-height: 1.3; }
+  .ab-goals { list-style: none; padding: 0; display: grid; gap: var(--gap); }
+  .ab-goals li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.75rem; align-items: baseline; }
+  .ab-goals .num { font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); }
+  .ab-net { display: grid; place-items: center; }
+  .ab-tl { display: grid; gap: var(--gap); grid-template-rows: repeat(6, auto) 1fr; }
+  .ab-tl .tag { margin: 0; }
+  .ab-tl__i { display: grid; grid-template-columns: 3.5rem 1fr; gap: 0.75rem; font-size: 0.9375rem; }
+  .ab-tl__y { color: var(--lime); font-weight: 600; }
+  .ab-tl__cta { display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-end; gap: 0.75rem 1.5rem; }
+</style>

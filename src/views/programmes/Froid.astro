@@ -1,0 +1,50 @@
+---
+import ProgrammeLayout from '../../components/ProgrammeLayout.astro';
+import type { Locale } from '../../site.config';
+import marche from '../../assets/marche.jpg';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const p = fr ? {
+  meta: { title: 'Froid solaire', description: 'Camion frigorifique solaire et réfrigérateurs solaires : conserver fruits, légumes et produits sensibles sans réseau électrique.' },
+  head: { tag: 'Programme 03', title: 'Froid solaire', lead: 'Une récolte qui pourrit entre le champ et le marché, c’est un revenu perdu. Le froid solaire garde les fruits, les légumes et les produits sensibles au frais, même loin du réseau.', image: marche, alt: 'Étal de fruits et légumes sur un marché' },
+  readouts: [
+    { v: '258', u: 'litres', l: 'capacité du réfrigérateur-congélateur solaire installé' },
+    { v: 'Collines', l: 'réfrigérateur solaire en service au camp militaire de Dassa-Zoumè' },
+  ],
+  how: { tag: 'Comment ça marche', title: 'Le froid produit par le toit du camion', intro: 'Les panneaux posés sur la caisse alimentent le groupe froid pendant la tournée.', drawing: 'camion' as const, drawingLabel: 'Dessin : un camion frigorifique avec des panneaux solaires sur sa caisse',
+    steps: [
+      { t: 'Collecte', d: 'Les fruits et légumes sont chargés au plus près des champs.' },
+      { t: 'Transport au frais', d: 'Les panneaux de la caisse font tourner le froid pendant tout le trajet.' },
+      { t: 'Stockage', d: 'Réfrigérateurs et congélateurs solaires prennent le relais au point de vente ou dans les équipements collectifs.' },
+      { t: 'Entretien', d: 'Installation, maintenance et service après-vente assurés par la WJGET.' },
+    ] },
+  offers: { tag: 'Ce que nous installons', title: 'La chaîne du froid, sans réseau', items: [
+    { t: 'Camion frigorifique solaire', d: 'Pour acheminer fruits et légumes jusqu’aux marchés sans rompre la chaîne du froid.', spec: 'Fruits et légumes' },
+    { t: 'Réfrigérateurs et congélateurs solaires', d: 'Pour les boutiques, les coopératives et les équipements collectifs. Un modèle de 258 litres fonctionne au camp militaire de Dassa-Zoumè.', spec: 'Dès 258 litres' },
+    { t: 'Équipements économes', d: 'Remplacement des équipements polluants par des équipements qui économisent l’eau et l’énergie.', spec: 'Sur étude' },
+  ] },
+  contact: { title: 'Des produits à garder au frais ?', waLabel: 'Parler de votre besoin en froid sur WhatsApp', waMessage: 'Bonjour WJGET, je souhaite une solution de froid solaire pour : ' },
+} : {
+  meta: { title: 'Solar cooling', description: 'A solar refrigerated truck and solar fridges: keep fruit, vegetables and sensitive goods cool without the grid.' },
+  head: { tag: 'Programme 03', title: 'Solar cooling', lead: 'A harvest that rots between the field and the market is lost income. Solar cooling keeps fruit, vegetables and sensitive goods cool, even far from the grid.', image: marche, alt: 'Fruit and vegetable stall at a market' },
+  readouts: [
+    { v: '258', u: 'litres', l: 'capacity of the solar fridge-freezer installed' },
+    { v: 'Collines', l: 'solar fridge in service at the Dassa-Zoumè military camp' },
+  ],
+  how: { tag: 'How it works', title: 'Cold made on the roof of the truck', intro: 'Panels on the cargo box power the cooling unit during the round.', drawing: 'camion' as const, drawingLabel: 'Drawing: a refrigerated truck with solar panels on its cargo box',
+    steps: [
+      { t: 'Collection', d: 'Fruit and vegetables are loaded as close to the fields as possible.' },
+      { t: 'Cool transport', d: 'The panels on the box keep the cooling running for the whole trip.' },
+      { t: 'Storage', d: 'Solar fridges and freezers take over at the point of sale or in shared facilities.' },
+      { t: 'Maintenance', d: 'Installation, maintenance and after-sales service by WJGET.' },
+    ] },
+  offers: { tag: 'What we install', title: 'The cold chain, off the grid', items: [
+    { t: 'Solar refrigerated truck', d: 'To carry fruit and vegetables to markets without breaking the cold chain.', spec: 'Fruit and vegetables' },
+    { t: 'Solar fridges and freezers', d: 'For shops, cooperatives and shared facilities. A 258-litre unit runs at the Dassa-Zoumè military camp.', spec: 'From 258 litres' },
+    { t: 'Efficient equipment', d: 'Replacing polluting equipment with water- and energy-saving alternatives.', spec: 'On study' },
+  ] },
+  contact: { title: 'Goods to keep cool?', waLabel: 'Discuss your cooling needs on WhatsApp', waMessage: 'Hello WJGET, I am looking for a solar cooling solution for: ' },
+};
+---
+<ProgrammeLayout lang={lang} route="froid" {...p} />

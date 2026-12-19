@@ -1,0 +1,200 @@
+---
+/**
+ * En-tête à deux étages.
+ * Étage fin (noir) : WhatsApp, espace partenaires, langue.
+ * Étage principal : logo, Programmes ▾ (méga-menu en cellules), rubriques, bouton « Soutenir ».
+ * Mobile : bouton « Menu » → tiroir qui monte du bas (fonctionne sans JS grâce à :target).
+ */
+import { site, type Locale } from '../site.config';
+import { useTranslations, routes, nav, whatsappLink, isMultilingual } from '../i18n/ui';
+import { programmes } from '../data/programmes';
+import Logo from './Logo.astro';
+import Btn from './Btn.astro';
+import Icon from './Icon.astro';
+
+interface Props { lang: Locale; alternates?: Partial<Record<Locale, string>>; current?: string }
+const { lang, alternates = {}, current } = Astro.props;
+const t = useTranslations(lang);
+const other = site.locales.find((l) => l !== lang) ?? lang;
+const otherHref = alternates[other] ?? routes.home[other];
+const progRoutes = programmes.map((p) => routes[p.route][lang]);
+const inProgrammes = current ? progRoutes.includes(current) : false;
+---
+<header class="hd">
+  <div class="hd__top">
+    <div class="wrap hd__top-in">
+      <a class="hd__wa" href={whatsappLink(lang)}>
+        <Icon name="whatsapp" />
+        <span class="num">{site.contact.phone2Display}</span>
+      </a>
+      <div class="hd__top-links">
+        <a href={routes.partenaires[lang]}>{t('nav.partenaires')}</a>
+        {isMultilingual && (
+          <a href={otherHref} hreflang={other} lang={other} aria-label={`${t('lang.label')} : ${t('lang.switch')}`}>
+            <span aria-hidden="true">{lang.toUpperCase()}</span><span class="hd__sep" aria-hidden="true">/</span><span class="hd__other">{other.toUpperCase()}</span>
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <div class="hd__main">
+    <span class="hd__progress" aria-hidden="true"></span>
+    <div class="wrap hd__main-in">
+      <Logo href={routes.home[lang]} />
+
+      <a class="hd__menu-btn" href="#menu" aria-controls="menu" aria-expanded="false" data-menu-open>
+        <span>{t('nav.menu')}</span>
+        <span class="hd__burger" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      </a>
+
+      <nav id="menu" class="hd__nav" aria-label={lang === 'fr' ? 'Menu principal' : 'Main menu'}>
+        <div class="hd__sheet-head">
+          <Logo href={routes.home[lang]} small />
+          <a class="hd__close" href="#" data-menu-close>{t('nav.close')} <Icon name="x" /></a>
+        </div>
+
+        <ul class="hd__list">
+          <li class="hd__item hd__item--mega">
+            <details class="mega" data-mega>
+              <summary class:list={['hd__link', inProgrammes && 'is-current']}>
+                {t('nav.programmes')} <Icon name="chevron-down" class="mega__chev" />
+              </summary>
+              <div class="mega__panel">
+                <div class="wrap">
+                  <div class="module mega__module">
+                    {programmes.map((p) => (
+                      <a class="cell mega__cell md-3 lg-3" href={routes[p.route][lang]} aria-current={current === routes[p.route][lang] ? 'page' : undefined}>
+                        <span class="mega__num num">{p.num}</span>
+                        <span class="mega__title">{p.title[lang]}</span>
+                        <span class="mega__val num">{p.value}<small> {p.unit[lang]}</small></span>
+                        <span class="mega__lab">{p.label[lang]}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </details>
+          </li>
+          {nav.map((n) => (
+            <li class="hd__item">
+              <a class:list={['hd__link', current === routes[n.route][lang] && 'is-current']} href={routes[n.route][lang]} aria-current={current === routes[n.route][lang] ? 'page' : undefined}>{t(n.key)}</a>
+            </li>
+          ))}
+          <li class="hd__item hd__item--sheet-only">
+            <a class="hd__link" href={routes.partenaires[lang]}>{t('nav.partenaires')}</a>
+          </li>
+        </ul>
+
+        <div class="hd__cta">
+          <Btn href={routes.partenaires[lang]}>{t('nav.soutenir')}</Btn>
+        </div>
+
+        <div class="hd__sheet-foot">
+          <a class="link" href={whatsappLink(lang)}>{t('cta.whatsapp')}</a>
+          {isMultilingual && <a class="link" href={otherHref} hreflang={other} lang={other}>{t('lang.switch')}</a>}
+        </div>
+      </nav>
+      <a class="hd__scrim" href="#" tabindex="-1" aria-hidden="true" data-menu-close></a>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Méga-menu : fermeture par Échap et clic à l'extérieur. Tiroir mobile : aria-expanded et Échap.
+  const mega = document.querySelector<HTMLDetailsElement>('[data-mega]');
+  const btn = document.querySelector<HTMLAnchorElement>('[data-menu-open]');
+  const menu = document.getElementById('menu');
+  const setOpen = (open: boolean) => {
+    document.documentElement.classList.toggle('menu-open', open);
+    btn?.setAttribute('aria-expanded', String(open));
+    if (open) menu?.querySelector<HTMLElement>('a, summary')?.focus();
+  };
+  btn?.addEventListener('click', (e) => { e.preventDefault(); setOpen(true); });
+  document.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); setOpen(false); btn?.focus(); }));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (mega?.open) { mega.open = false; mega.querySelector('summary')?.focus(); }
+    if (document.documentElement.classList.contains('menu-open')) { setOpen(false); btn?.focus(); }
+  });
+  document.addEventListener('click', (e) => { if (mega?.open && !mega.contains(e.target as Node)) mega.open = false; });
+</script>
+
+<style>
+  .hd { display: contents; }
+  .hd__top { background: var(--noir); color: var(--craie); font-size: 0.8125rem; }
+  .hd__top-in { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 36px; }
+  .hd__top a { color: var(--craie); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 36px; }
+  .hd__top a:hover { color: var(--lime); }
+  .hd__wa :global(svg) { width: 16px; height: 16px; color: var(--lime); }
+  .hd__top-links { display: flex; gap: 1.5rem; }
+  .hd__sep { color: var(--lichen); margin-inline: 0.15rem; }
+  .hd__other { color: var(--lichen); }
+
+  .hd__main { position: sticky; top: 0; z-index: 40; background: var(--ciment); border-bottom: 1px solid rgb(20 22 15 / 0.1); }
+  .hd__main-in { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 72px; }
+
+  .hd__list { list-style: none; padding: 0; display: flex; align-items: center; gap: 0.25rem; }
+  .hd__link { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 44px; padding: 0 0.875rem; border-radius: var(--r); font-weight: 600; font-size: 0.9375rem; color: var(--ink); text-decoration: none; cursor: pointer; list-style: none; transition: background-color 160ms var(--ease); }
+  .hd__link::-webkit-details-marker { display: none; }
+  .hd__link:hover { background: rgb(20 22 15 / 0.06); }
+  .hd__link.is-current { box-shadow: inset 0 -3px 0 var(--lime); }
+  :global(.mega__chev) { width: 16px; height: 16px; transition: transform 160ms var(--ease); }
+  .mega[open] :global(.mega__chev) { transform: rotate(180deg); }
+  .mega[open] > summary { background: rgb(20 22 15 / 0.06); }
+
+  .mega__cell { display: flex; flex-direction: column; gap: 0.25rem; text-decoration: none; color: var(--ink); min-height: 10.5rem; transition: background-color 160ms var(--ease); }
+  .mega__cell:hover { background: #fff; }
+  .mega__cell:hover .mega__title { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--olive); text-underline-offset: 0.25em; }
+  .mega__num { font-size: 0.8125rem; color: var(--ink-2); font-weight: 600; }
+  .mega__title { font-family: var(--font-display); font-weight: 500; font-size: 1.125rem; line-height: 1.2; margin-bottom: auto; }
+  .mega__val { font-family: var(--font-display); font-weight: 300; font-size: 2rem; line-height: 1; letter-spacing: -0.02em; margin-top: 1rem; }
+  .mega__val small { font-size: 0.875rem; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
+  .mega__lab { font-size: 0.8125rem; color: var(--ink-2); line-height: 1.35; }
+
+  .hd__menu-btn, .hd__sheet-head, .hd__sheet-foot, .hd__item--sheet-only, .hd__scrim { display: none; }
+
+  /* Ordinateur : barre horizontale, méga-menu en panneau pleine largeur */
+  @media (min-width: 64rem) {
+    .hd__nav { display: flex; align-items: center; gap: 1.5rem; flex: 1; justify-content: space-between; margin-left: 2rem; }
+    .mega__panel { position: absolute; left: 0; right: 0; top: 100%; padding-block: 0.75rem 1.25rem; background: var(--ciment); border-bottom: 1px solid rgb(20 22 15 / 0.1); }
+  }
+
+  /* Mobile et tablette : tiroir qui monte du bas */
+  @media (max-width: 63.99rem) {
+    .hd__menu-btn { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 44px; padding: 0 0.875rem; border-radius: var(--r); background: var(--ink); color: var(--cellule); font-weight: 600; font-size: 0.9375rem; text-decoration: none; }
+    .hd__burger { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 14px; height: 14px; }
+    .hd__burger span { background: currentColor; border-radius: 1px; }
+    .hd__burger span:nth-child(4) { background: var(--lime); }
+    .hd__nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain;
+      background: var(--ciment); border-radius: 12px 12px 0 0;
+      padding: 0.75rem var(--pad) calc(1.25rem + env(safe-area-inset-bottom));
+      transform: translateY(105%); visibility: hidden;
+      transition: transform 240ms var(--ease), visibility 0s linear 240ms;
+    }
+    .hd__nav:target, :global(.menu-open) .hd__nav { transform: none; visibility: visible; transition: transform 240ms var(--ease); }
+    .hd__scrim { position: fixed; inset: 0; z-index: 55; background: rgb(15 17 13 / 0.5); }
+    .hd__nav:target ~ .hd__scrim, :global(.menu-open) .hd__scrim { display: block; }
+    .hd__sheet-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.5rem; }
+    .hd__sheet-head::before { content: ''; position: absolute; top: 6px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: rgb(20 22 15 / 0.2); }
+    .hd__close { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: none; }
+    .hd__list { flex-direction: column; align-items: stretch; gap: var(--gap); padding: var(--gap); background: var(--cadre-clair); border-radius: calc(var(--r) + var(--gap)); }
+    .hd__item, .hd__item--sheet-only { display: block; }
+    .hd__link { width: 100%; min-height: 56px; padding: 0 1rem; background: var(--cellule); font-size: 1.0625rem; justify-content: space-between; }
+    .hd__link.is-current { box-shadow: inset 4px 0 0 var(--lime); }
+    .mega__panel { padding-top: var(--gap); }
+    .mega__panel .wrap { width: 100%; }
+    .mega__module { padding: 0; background: none; }
+    .mega__cell { min-height: 0; grid-column: span 2; }
+    .mega__val, .mega__lab { display: none; }
+    .hd__cta { margin-top: 1rem; }
+    .hd__cta :global(.btn) { width: 100%; }
+    .hd__cta :global(.btn__label) { flex: 1; }
+    .hd__sheet-foot { display: flex; justify-content: space-between; margin-top: 0.5rem; }
+  }
+  @media (max-width: 30rem) {
+    .hd__top-links a:first-child { display: none; }
+  }
+</style>

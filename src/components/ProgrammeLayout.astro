@@ -1,0 +1,146 @@
+---
+/**
+ * Gabarit d'une page de programme : en-tête-module, « comment ça marche » (dessin + étapes),
+ * offre en cellules, projet à cofinancer (bloc noir), module de contact avec WhatsApp contextuel.
+ */
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from './PageHead.astro';
+import Readout from './Readout.astro';
+import Drawing from './Drawing.astro';
+import Btn from './Btn.astro';
+import ContactModule from './ContactModule.astro';
+import { type Locale } from '../site.config';
+import { routes, type RouteKey } from '../i18n/ui';
+import { programmes } from '../data/programmes';
+
+type R = { v: string; u?: string; l: string; g?: number };
+interface Props {
+  lang: Locale;
+  route: RouteKey;
+  meta: { title: string; description: string };
+  head: { tag: string; title: string; lead: string; image: ImageMetadata; alt: string };
+  readouts: R[];
+  how: { tag: string; title: string; intro?: string; drawing?: 'pico' | 'sf2' | 'camion'; drawingLabel?: string; steps: { t: string; d: string }[] };
+  offers: { tag: string; title: string; items: { t: string; d: string; spec?: string }[] };
+  project?: { tag: string; title: string; text: string; readouts: R[]; cta: string };
+  contact: { title: string; waLabel: string; waMessage: string };
+}
+const { lang, route, meta, head, readouts, how, offers, project, contact } = Astro.props;
+const fr = lang === 'fr';
+const others = programmes.filter((p) => p.route !== route);
+const hasScene = Astro.slots.has('how');
+const rSpan = readouts.length === 2 ? 'span-1 md-3 lg-6' : 'span-1 md-2 lg-4';
+---
+<BaseLayout lang={lang} title={meta.title} description={meta.description} alternates={routes[route]}>
+  <PageHead tag={head.tag} title={head.title} lead={head.lead} image={head.image} alt={head.alt}>
+    <Fragment slot="readouts">
+      {readouts.map((r, i) => (
+        <Readout dark class={readouts.length === 3 && i === 2 ? 'span-2 md-2 lg-4' : rSpan} value={r.v} unit={r.u} label={r.l} gauge={r.g} />
+      ))}
+    </Fragment>
+  </PageHead>
+
+  <section class="section" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="tag">{how.tag}</p><h2 id="how-title">{how.title}</h2></div>
+        {how.intro && <p>{how.intro}</p>}
+      </div>
+      {hasScene && <div class="pl-scene"><slot name="how" /></div>}
+      <div class="module">
+        {!hasScene && how.drawing && (
+          <div class="cell span-2 md-6 lg-5 pl-drw"><Drawing name={how.drawing} label={how.drawingLabel ?? ''} /></div>
+        )}
+        <ol class:list={['pl-steps', 'span-2', !hasScene && how.drawing ? 'md-6 lg-7' : 'md-6 lg-12']} style={`--n:${how.steps.length}`}>
+          {how.steps.map((s, i) => (
+            <li class="cell pl-step">
+              <span class="pl-step__n num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.t}</h3>
+              <p class="muted">{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <slot name="moment" />
+
+  <section class:list={['section', !Astro.slots.has('moment') && 'section--flush']} aria-labelledby="off-title">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="tag">{offers.tag}</p><h2 id="off-title">{offers.title}</h2></div></div>
+      <div class="module">
+        {offers.items.map((o) => (
+          <div class="cell pl-offer span-2 md-3 lg-4">
+            <h3>{o.t}</h3>
+            <p class="muted">{o.d}</p>
+            {o.spec && <p class="pl-offer__spec num">{o.spec}</p>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {project && (
+    <section class="section is-dark" aria-labelledby="pro-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><p class="tag">{project.tag}</p><h2 id="pro-title">{project.title}</h2></div>
+          <p>{project.text}</p>
+        </div>
+        <div class="module">
+          {project.readouts.map((r) => (
+            <Readout class="span-2 md-2 lg-3" value={r.v} unit={r.u} label={r.l} gauge={r.g} />
+          ))}
+          <div class="cell pl-cta span-2 md-6 lg-3">
+            <p class="muted">{fr ? 'Dossier de présentation, budget détaillé et calendrier sur demande.' : 'Presentation file, detailed budget and timeline on request.'}</p>
+            <Btn href={routes.partenaires[lang]} variant="lime" full>{project.cta}</Btn>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <slot />
+
+  <ContactModule lang={lang} title={contact.title} waLabel={contact.waLabel} waMessage={contact.waMessage} />
+
+  <section class="section section--flush" aria-label={fr ? 'Les autres programmes' : 'Other programmes'}>
+    <div class="wrap">
+      <div class="module">
+        <p class="cell pl-other-h span-2 md-6 lg-3"><span class="tag">{fr ? 'Les autres programmes' : 'Other programmes'}</span></p>
+        {others.map((p) => (
+          <a class="cell pl-other span-2 md-2 lg-3" href={routes[p.route][lang]}>
+            <span class="num pl-other__n">{p.num}</span>
+            <span class="pl-other__t">{p.title[lang]}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pl-scene { margin-bottom: var(--gap); }
+  .pl-drw { display: grid; place-items: center; padding: clamp(1.5rem, 3vw, 2.5rem); color: var(--ink); min-height: 18rem; }
+  .pl-steps { list-style: none; padding: 0; display: grid; gap: var(--gap); grid-template-columns: 1fr; }
+  @media (min-width: 40rem) { .pl-steps { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 64rem) { .pl-steps.lg-12 { grid-template-columns: repeat(var(--n), 1fr); } }
+  .pl-step { display: flex; flex-direction: column; gap: 0.5rem; }
+  @media (min-width: 48rem) { .pl-step { min-height: 10rem; } .pl-offer { min-height: 13rem; } }
+  .pl-step__n { font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); margin-bottom: 0.75rem; }
+  .pl-step h3 { font-size: 1.125rem; }
+  .pl-step p { font-size: 0.9375rem; }
+  .pl-offer { display: flex; flex-direction: column; gap: 0.75rem; }
+  .pl-offer h3 { font-size: 1.25rem; }
+  .pl-offer p { font-size: 0.9375rem; }
+  .pl-offer__spec { margin-top: auto; padding-top: 0.75rem; border-top: 1px solid rgb(20 22 15 / 0.1); font-size: 0.875rem; font-weight: 600; color: var(--olive); }
+  .pl-cta { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+  .pl-other-h { display: flex; align-items: center; }
+  .pl-other-h .tag { margin: 0; }
+  .pl-other { display: flex; flex-direction: column; gap: 0.25rem; text-decoration: none; color: var(--ink); min-height: 6rem; transition: background-color 160ms var(--ease); }
+  .pl-other:hover { background: #fff; }
+  .pl-other__n { font-size: 0.8125rem; color: var(--ink-2); font-weight: 600; }
+  .pl-other__t { font-family: var(--font-display); font-weight: 500; font-size: 1.125rem; line-height: 1.2; }
+</style>

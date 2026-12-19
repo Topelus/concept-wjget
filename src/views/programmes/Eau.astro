@@ -1,0 +1,58 @@
+---
+import ProgrammeLayout from '../../components/ProgrammeLayout.astro';
+import type { Locale } from '../../site.config';
+import riziere from '../../assets/riziere.jpg';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const p = fr ? {
+  meta: { title: 'Eau et irrigation solaires', description: 'Motopompes solaires SF2, pompes immergées et diffuseurs enterrés : irriguer toute l’année sans carburant, au Bénin et dans la sous-région.' },
+  head: { tag: 'Programme 02', title: 'Eau et irrigation solaires', lead: 'Pomper l’eau avec le soleil plutôt qu’avec du carburant, pour cultiver en saison sèche et vendre au bon moment. L’agriculture durable au service de la sécurité alimentaire.', image: riziere, alt: 'Cultivateur dans une rizière irriguée' },
+  readouts: [
+    { v: '1', u: 'l/s', l: 'débit de la motopompe de surface SF2' },
+    { v: '4 000', u: 'm²', l: 'irrigués par une seule motopompe' },
+    { v: '70', u: '%', l: 'de rendement maximal pour la SF2', g: 0.7 },
+  ],
+  how: { tag: 'La motopompe SF2', title: 'Une pompe solaire aussi simple à réparer qu’un vélo', intro: 'Pas de carburant, pas de vidange : le panneau entraîne la pompe, la pompe remplit le réseau d’irrigation.', drawing: 'sf2' as const, drawingLabel: 'Dessin : un panneau solaire entraîne une motopompe qui puise dans un puits et arrose une parcelle',
+    steps: [
+      { t: 'Diagnostic de la parcelle', d: 'Source d’eau, profondeur, surface à irriguer et cultures prévues.' },
+      { t: 'Choix de la pompe', d: 'Motopompe de surface SF2 ou pompe immergée selon la profondeur du puits ou du forage.' },
+      { t: 'Pose et irrigation', d: 'Installation du panneau, de la pompe et des diffuseurs enterrés qui économisent l’eau.' },
+      { t: 'Suivi à distance', d: 'La pompe se suit à distance ; les pièces sont réparables localement.' },
+    ] },
+  offers: { tag: 'Ce que nous installons', title: 'De la source à la parcelle', items: [
+    { t: 'Motopompe solaire SF2', d: 'Pompe de surface pour les puits, les rivières et les bassins, entretenue comme un vélo.', spec: '1 l/s · 4 000 m²' },
+    { t: 'Pompes immergées solaires', d: 'Pour les forages profonds : adduction d’eau, abreuvement, maraîchage.', spec: 'Grandes marques, sur étude' },
+    { t: 'Diffuseurs enterrés', d: 'L’eau va directement aux racines : moins d’évaporation, moins d’eau pompée.', spec: 'Économie d’eau' },
+  ] },
+  project: { tag: 'Projet à cofinancer', title: '20 000 motopompes solaires pour les producteurs', text: 'Distribuer la SF2 avec un crédit adapté porté par des institutions de microfinance, un réseau de boutiques de proximité, un service après-vente et un atelier de pièces détachées.', readouts: [
+    { v: '20 000', l: 'motopompes solaires SF2' }, { v: '10', u: 'M$ US', l: 'budget estimé du projet' }, { v: 'IMF', l: 'crédit adapté par la microfinance' },
+  ], cta: 'Soutenir ce projet' },
+  contact: { title: 'Une parcelle à irriguer ?', waLabel: 'Demander un devis de pompe sur WhatsApp', waMessage: 'Bonjour WJGET, je souhaite un devis pour une pompe solaire. Ma parcelle fait environ : ' },
+} : {
+  meta: { title: 'Solar water and irrigation', description: 'SF2 solar motor pumps, submersible pumps and buried diffusers: farm all year round without fuel, in Benin and the sub-region.' },
+  head: { tag: 'Programme 02', title: 'Solar water and irrigation', lead: 'Pumping water with the sun instead of fuel, to farm in the dry season and sell at the right time. Sustainable farming for food security.', image: riziere, alt: 'Farmer in an irrigated rice field' },
+  readouts: [
+    { v: '1', u: 'l/s', l: 'flow of the SF2 surface pump' },
+    { v: '4,000', u: 'm²', l: 'irrigated by a single pump' },
+    { v: '70', u: '%', l: 'peak efficiency of the SF2', g: 0.7 },
+  ],
+  how: { tag: 'The SF2 pump', title: 'A solar pump as easy to repair as a bicycle', intro: 'No fuel, no oil change: the panel drives the pump, the pump feeds the irrigation network.', drawing: 'sf2' as const, drawingLabel: 'Drawing: a solar panel drives a motor pump drawing from a well and watering a plot',
+    steps: [
+      { t: 'Plot assessment', d: 'Water source, depth, area to irrigate and planned crops.' },
+      { t: 'Choosing the pump', d: 'SF2 surface pump or submersible pump depending on the depth of the well or borehole.' },
+      { t: 'Installation and irrigation', d: 'Panel, pump and water-saving buried diffusers installed.' },
+      { t: 'Remote monitoring', d: 'The pump can be monitored remotely; parts are repairable locally.' },
+    ] },
+  offers: { tag: 'What we install', title: 'From the source to the plot', items: [
+    { t: 'SF2 solar motor pump', d: 'A surface pump for wells, rivers and ponds, maintained like a bicycle.', spec: '1 l/s · 4,000 m²' },
+    { t: 'Solar submersible pumps', d: 'For deep boreholes: water supply, livestock watering, market gardening.', spec: 'Leading brands, on study' },
+    { t: 'Buried diffusers', d: 'Water goes straight to the roots: less evaporation, less water pumped.', spec: 'Water saving' },
+  ] },
+  project: { tag: 'Project seeking co-financing', title: '20,000 solar pumps for farmers', text: 'Distributing the SF2 with tailored credit from microfinance institutions, a network of local shops, after-sales service and a spare-parts workshop.', readouts: [
+    { v: '20,000', l: 'SF2 solar motor pumps' }, { v: '10', u: 'M US$', l: 'estimated project budget' }, { v: 'MFI', l: 'tailored microfinance credit' },
+  ], cta: 'Support this project' },
+  contact: { title: 'A plot to irrigate?', waLabel: 'Ask for a pump quote on WhatsApp', waMessage: 'Hello WJGET, I would like a quote for a solar pump. My plot is about: ' },
+};
+---
+<ProgrammeLayout lang={lang} route="eau" {...p} />

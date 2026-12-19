@@ -1,0 +1,154 @@
+/* Concept WJGET, « Le module » : styles communs.
+   Idée directrice : tout ce qui compte est rangé dans des cellules séparées
+   par un interstice de 4 px, comme les cellules d'un module photovoltaïque. */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--ciment);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg, video { display: block; max-width: 100%; height: auto; }
+a { color: var(--olive); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+.is-dark :focus-visible, .on-dark :focus-visible { outline-color: var(--lime); }
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem); font-weight: 300; letter-spacing: -0.025em; }
+h3 { font-size: 1.25rem; }
+p { text-wrap: pretty; }
+.num { font-variant-numeric: tabular-nums; }
+
+.skip-link { position: absolute; left: 0.5rem; top: -4rem; z-index: 100; padding: 0.75rem 1rem; background: var(--lime); color: var(--noir); font-weight: 600; border-radius: var(--r); }
+.skip-link:focus { top: 0.5rem; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── Conteneur et sections ───────────────────────────── */
+.wrap { width: min(100% - 2 * var(--pad), var(--wrap)); margin-inline: auto; }
+.section { padding-block: clamp(3rem, 6vw, 6rem); }
+.section--tight { padding-block: clamp(2rem, 4vw, 3.5rem); }
+.section--flush { padding-top: 0; }
+.is-dark { background: var(--noir); color: var(--craie); }
+.is-dark a { color: var(--lime); }
+
+/* En-tête de section : étiquette + titre d'un côté, texte de l'autre */
+.sec-head { display: grid; gap: 1rem 2rem; margin-bottom: 2rem; }
+@media (min-width: 60rem) { .sec-head { grid-template-columns: 5fr 4fr; align-items: end; } }
+.sec-head p { color: var(--ink-2); max-width: 38rem; }
+.is-dark .sec-head p { color: var(--lichen); }
+
+/* Étiquette : un petit carré lime (une cellule), jamais un point rond */
+.tag { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-body); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.01em; color: var(--ink-2); margin-bottom: 0.75rem; }
+.tag::before { content: ''; width: 8px; height: 8px; background: var(--lime); border-radius: 1px; box-shadow: 0 0 0 1px rgb(20 22 15 / 0.25); }
+.is-dark .tag { color: var(--lichen); }
+.is-dark .tag::before { box-shadow: none; }
+
+/* ── Le module : grille de cellules ──────────────────── */
+.module {
+  display: grid;
+  gap: var(--gap);
+  padding: var(--gap);
+  background: var(--cadre-clair);
+  border-radius: calc(var(--r) + var(--gap));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.is-dark .module, .module--dark { background: #2A2E25; }
+@media (min-width: 48rem) { .module { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .module { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+
+.cell {
+  position: relative;
+  background: var(--cellule);
+  border-radius: var(--r);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  min-width: 0;
+  overflow: hidden;
+}
+.is-dark .cell, .cell--dark { background: var(--panneau); color: var(--craie); }
+.cell.cell--lime { background: var(--lime); color: var(--noir); }
+.cell--photo { padding: 0; background: var(--panneau); }
+.cell--photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Étendues des cellules : mobile 2 col, tablette 6, ordinateur 12 */
+.span-1 { grid-column: span 1; }
+.span-2 { grid-column: span 2; }
+@media (min-width: 48rem) {
+  .md-2 { grid-column: span 2; } .md-3 { grid-column: span 3; } .md-4 { grid-column: span 4; } .md-6 { grid-column: span 6; }
+}
+@media (min-width: 64rem) {
+  .lg-2 { grid-column: span 2; } .lg-3 { grid-column: span 3; } .lg-4 { grid-column: span 4; } .lg-5 { grid-column: span 5; }
+  .lg-6 { grid-column: span 6; } .lg-7 { grid-column: span 7; } .lg-8 { grid-column: span 8; } .lg-9 { grid-column: span 9; } .lg-12 { grid-column: span 12; }
+}
+
+/* ── Le relevé : chiffre, unité, légende, jauge ──────── */
+.readout { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+.readout__value { font-family: var(--font-display); font-weight: 300; font-size: clamp(2.5rem, 1.8rem + 2.6vw, 4rem); line-height: 0.95; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.readout__unit { font-size: 0.45em; font-weight: 500; letter-spacing: 0; margin-left: 0.15em; color: var(--ink-2); }
+.is-dark .readout__unit, .cell--dark .readout__unit { color: var(--lichen); }
+.readout__label { font-size: 0.875rem; line-height: 1.4; color: var(--ink-2); }
+.is-dark .readout__label, .cell--dark .readout__label { color: var(--lichen); }
+.gauge { height: 4px; border-radius: 1px; background: rgb(20 22 15 / 0.12); overflow: hidden; }
+.is-dark .gauge, .cell--dark .gauge { background: rgb(233 236 226 / 0.14); }
+.gauge > span { display: block; height: 100%; width: calc(var(--g, 0.5) * 100%); min-width: 6px; background: var(--lime); }
+.cell:not(.cell--dark) .gauge > span, :not(.is-dark) > .module > .cell:not(.cell--dark) .gauge > span { background: var(--olive); }
+.is-dark .cell .gauge > span, .cell--dark .gauge > span { background: var(--lime); }
+
+/* ── Boutons à cellule-flèche ────────────────────────── */
+.btn { display: inline-flex; align-items: stretch; gap: var(--gap); text-decoration: none; font-weight: 600; font-size: 0.9375rem; line-height: 1.2; border: 0; background: none; cursor: pointer; padding: 0; }
+.btn__label { display: inline-flex; align-items: center; min-height: 48px; padding: 0.75rem 1.25rem; border-radius: var(--r); background: var(--ink); color: var(--cellule); transition: background-color 160ms var(--ease); }
+.btn__arrow { display: inline-grid; place-items: center; width: 48px; min-height: 48px; border-radius: var(--r); background: var(--ink); color: var(--cellule); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.btn__arrow svg { width: 18px; height: 18px; transition: transform 160ms var(--ease); }
+.btn:hover .btn__arrow { background: var(--lime); color: var(--noir); }
+.btn:hover .btn__arrow svg { transform: translateX(2px); }
+.btn:active .btn__label { transform: scale(0.99); }
+.btn--lime .btn__label, .btn--lime .btn__arrow { background: var(--lime); color: var(--noir); }
+.btn--lime:hover .btn__arrow { background: var(--craie); }
+.btn--full { width: 100%; } .btn--full .btn__label { flex: 1; }
+
+/* Lien secondaire : souligné de 2 px */
+.link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; text-decoration-color: var(--olive); }
+.is-dark .link, .on-dark .link { color: var(--craie); text-decoration-color: var(--lime); }
+.link:hover { text-decoration-color: currentColor; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+
+/* ── Formulaires (utilisés par ContactForm) ──────────── */
+.stack > * + * { margin-top: 1rem; }
+.grid { display: grid; gap: 1rem; }
+@media (min-width: 40rem) { .grid--2 { grid-template-columns: 1fr 1fr; } }
+.field { display: grid; gap: 0.375rem; }
+.field label { font-size: 0.875rem; font-weight: 600; }
+.field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 0.75rem 0.875rem; border: 1px solid rgb(20 22 15 / 0.28); border-radius: var(--r-field); background: #fff; }
+.field textarea { min-height: 8rem; resize: vertical; }
+.field input:focus, .field textarea:focus, .field select:focus { outline: 2px solid var(--olive); outline-offset: 0; border-color: var(--olive); }
+.checkbox { display: flex; gap: 0.625rem; align-items: flex-start; font-size: 0.875rem; }
+.checkbox input { width: 1.25rem; height: 1.25rem; margin-top: 0.15rem; accent-color: var(--olive); }
+.hp-field { position: absolute; left: -9999px; }
+.form-status { padding: 0.75rem 1rem; border-radius: var(--r); background: var(--cellule); border-left: 4px solid var(--olive); font-size: 0.9375rem; }
+
+.prose { max-width: 44rem; }
+.prose > * + * { margin-top: 1rem; }
+.prose h2 { margin-top: 2.5rem; }
+.muted { color: var(--ink-2); }
+.is-dark .muted, .cell--dark .muted { color: var(--lichen); }
+.cell--dark .tag { color: var(--lichen); }
+.cell--dark .tag::before { box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ── Animations au défilement (voir src/scripts/motion.ts) ─────────── */
+.js-motion .rv { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+.js-motion .rv.is-in { opacity: 1; transform: none; }
+.js-motion .gauge > span { transform: scaleX(0); transform-origin: left; transition: transform 1200ms var(--ease) 250ms; }
+.js-motion .gauge.is-in > span, .js-motion .is-in .gauge > span { transform: none; }
+.hd__progress { display: none; }
+.js-motion .hd__progress { display: block; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--lime); transform: scaleX(var(--sp, 0)); transform-origin: left; pointer-events: none; }
